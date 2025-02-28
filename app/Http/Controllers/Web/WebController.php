@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\Web;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+
+class WebController extends Controller
+{
+    /**
+     * Home page
+     */
+    public function home()
+    {
+        return Inertia::render('web/home');
+    }
+
+    /**
+     * About page
+     */
+    public function about()
+    {
+        return Inertia::render('web/about');
+    }
+
+    /**
+     * Programs page
+     */
+    public function programs()
+    {
+        return Inertia::render('web/programs');
+    }
+
+    // program_details
+    /**
+     * Programs details page
+     */
+    public function program_details($slug)
+    {
+        return Inertia::render('web/programs/index', [
+            'slug' => $slug,
+        ]);
+    }
+
+    /**
+     * News and Events page
+     */
+    public function news_and_events()
+    {
+        return Inertia::render('web/news_and_events');
+    }
+
+    /**
+     * Resources page
+     */
+    public function resources()
+    {
+        return Inertia::render('web/resources');
+    }
+
+    /**
+     * Contact Us page
+     */
+    public function contact_us()
+    {
+        return Inertia::render('web/contact_us');
+    }
+
+    /**
+     * Donate page
+     */
+    public function donate()
+    {
+        return Inertia::render('web/donate');
+    }
+
+
+    /**
+     * Shop page
+     */
+    public function shop()
+    {
+        return Inertia::render('web/shop');
+    }
+}

@@ -1,0 +1,28 @@
+<?php
+
+use App\Http\Controllers\Web\WebController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+
+// Website routes
+Route::controller(WebController::class)->group(function(){
+    Route::get('/','home')->name('home');
+    Route::get('/about','about')->name('about');
+    Route::get('/programs','programs')->name('programs');
+    Route::get('/programs/{slug}','program_details')->name('programs.show');
+    Route::get('/news-and-events','news_and_events')->name('news_and_events');
+    Route::get('/resources','resources')->name('resources');
+    Route::get('/contact-us','contact_us')->name('contact_us');
+    Route::get('/donate','donate')->name('donate');
+    Route::get('/shop','shop')->name('shop');
+});
+
+// Admin routes
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('dashboard', function () {
+        return Inertia::render('dashboard');
+    })->name('dashboard');
+});
+
+require __DIR__.'/settings.php';
+require __DIR__.'/auth.php';
