@@ -2,7 +2,7 @@ import { Button } from '../ui/button';
 
 export default function DonateBanner() {
     return (
-        <div className="bg-primary mx-auto my-10 px-6 py-16 text-center text-white sm:rounded-3xl">
+        <div className="bg-primary mx-auto sm:my-10 px-6 py-16 text-center text-white sm:rounded-3xl">
             <h2 className="font-sembold text-3xl md:text-4xl">Join Us in Making a Difference!</h2>
             <p className="mx-auto mt-4 max-w-4xl text-lg">
                 We believe in a world where every woman and girl can realize her full potential and thrive. Together, we’re creating opportunities for

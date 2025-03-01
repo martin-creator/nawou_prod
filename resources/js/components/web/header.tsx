@@ -67,6 +67,7 @@ export default function WebHeader() {
     ];
 
     return (
+        // sticky
         <header className="bg-primary/5 supports-[backdrop-filter]:bg-primary/5 sticky top-0 z-50 border-b backdrop-blur border-primary/10">
             <div className="mx-auto flex h-[90px] w-full items-center justify-between px-4 md:max-w-7xl">
                     <NavMain routes={webRoutes} />

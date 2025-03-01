@@ -8,7 +8,7 @@
 
 @theme {
     --font-sans:
-        'Nunito Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'Nunito';
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -234,7 +234,7 @@
 
   /* Thin scrollbar for Firefox */
   html {
-    scrollbar-width: thin;
+    scrollbar-width: none;
     scrollbar-color: #B32A81 transparent;
   }
 
