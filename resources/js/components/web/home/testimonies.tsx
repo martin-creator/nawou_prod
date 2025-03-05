@@ -1,7 +1,73 @@
-import React from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react';
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/pagination';
+import TestimonialListLtem from '../testimonial-list-item';
+import { Pagination } from 'swiper/modules';
 
 export default function Testimonies() {
-  return (
-    <div>Testimonies</div>
-  )
+    const testimonies = [
+        {
+            message:
+                'Joining NAWOU taught me financial literacy and improved my business skills. Today, I run a thriving catering service and mentor other women in my community to follow their dreams.',
+            person_name: 'Amina K.',
+            person_title: 'Entrepreneur',
+            person_avatar: '/images/amina.jpg',
+        },
+        {
+            message:
+                'Our company partnered with NAWOU for a women’s leadership project, and the results were outstanding. We were inspired by their commitment to empowering women and creating meaningful change.',
+            person_name: 'Mark R.',
+            person_title: 'Corporate Partner',
+            person_avatar: '/images/mark.jpg',
+        },
+        {
+            message:
+                'We sourced event décor through NAWOU Handmade, and it was stunning! The stories behind the products made our event even more special.',
+            person_name: 'Sophia L.',
+            person_title: 'Event Organizer',
+            person_avatar: '/images/sophia.jpg',
+        },
+    ];
+    return (
+        <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
+            <div className="w-full px-5 lg:px-20">
+                <div className="py-5">
+                    <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
+                    <h2 className="text-secondary mt-4 text-4xl font-bold">Testimonials</h2>
+                </div>
+
+                <div className="mt-5 grid w-full grid-cols-3 items-center">
+                    <div className="">
+                        <blockquote className="text-secondary mt-6 text-3xl font-medium">
+                            “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
+                        </blockquote>
+                    </div>
+                    <div className="col-span-2 px-10">
+                        <img src="/images/ytube.png" alt="" />
+                    </div>
+                </div>
+                <div className="mx-auto mt-5 w-full py-10">
+                    <Swiper
+                        spaceBetween={40}
+                        slidesPerView={2}
+                        loop
+                        centeredSlides={false}
+                        pagination={false}
+                        grabCursor={true}
+                        modules={[Pagination]}
+                    >
+                        {testimonies.map((item, index) => (
+                            <SwiperSlide  key={index} className="min-h-[300px] max-h-[354px]">
+                                <TestimonialListLtem testimony={item} key={index} />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
+                <div className="w-full pt-20 text-center">
+                    <p>Support More Women Like Amina – Shop, Donate, or Partner with Us!</p>
+                </div>
+            </div>
+        </section>
+    );
 }

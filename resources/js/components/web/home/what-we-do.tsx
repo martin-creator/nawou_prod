@@ -36,8 +36,8 @@ export default function WhatWeDo() {
     ];
 
     return (
-        <section className="bg-primary/5 mt-20 flex w-full">
-            <div className="items-center justify-center gap-10 px-5 pt-25 lg:px-20">
+        <section className="bg-primary/5 mt-20 flex w-full px-5">
+            <div className="items-center justify-center gap-10 lg:px-5 py-15 lg:py-25 lg:px-20">
                 <div>
                     <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What We Do</span>
                     <h2 className="text-secondary mt-4 text-4xl font-bold">Programs and Initiatives</h2>

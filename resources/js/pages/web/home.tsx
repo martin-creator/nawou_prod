@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import AnnualReport from '@/components/web/annual-report';
 import Counters from '@/components/web/counters';
 import MissionSection from '@/components/web/home/mission-section';
 import OurPartners from '@/components/web/home/partners';
@@ -25,13 +26,16 @@ export default function home() {
 
             <WhatWeDo />
 
-            {/*<OurPartners />
+            <AnnualReport />
 
-            <Testimonies />
+            <OurPartners />
 
             <OurProducts />
 
-            <NewsAndEvents /> */}
+            <Testimonies />
+
+
+           {/* <NewsAndEvents /> */}
 
         </WebLayout>
     );
