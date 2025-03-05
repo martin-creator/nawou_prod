@@ -1,4 +1,3 @@
-import Heading from '@/components/heading';
 import AnnualReport from '@/components/web/annual-report';
 import Counters from '@/components/web/counters';
 import MissionSection from '@/components/web/home/mission-section';
@@ -18,10 +17,10 @@ export default function home() {
 
             <TopBanner />
 
-             <MissionSection />
+            <MissionSection />
 
-            <section className='flex mt-[120px]'>
-            <Counters />
+            <section className="mt-[120px] flex">
+                <Counters />
             </section>
 
             <WhatWeDo />
@@ -34,9 +33,7 @@ export default function home() {
 
             <Testimonies />
 
-
-           {/* <NewsAndEvents /> */}
-
+            <NewsAndEvents />
         </WebLayout>
     );
 }

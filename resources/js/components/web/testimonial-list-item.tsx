@@ -10,10 +10,9 @@ type TestinonyType = {
     testimony: Testinony;
 };
 const TestimonialListLtem = ({ testimony }: TestinonyType) => {
-    console.log('testimony', testimony);
 
     return (
-        <Card className="w-full border-0 shadow-none min-h-[300px] max-h-[354px] justify-between">
+        <Card className="w-full border-0 shadow-none min-w-[290px] min-h-[354px] justify-between">
             <CardContent className="space-y-4 px-6">
                 <blockquote className="text-lg text-gray-600">"{testimony.message}"</blockquote>
             </CardContent>

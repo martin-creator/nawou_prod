@@ -4,8 +4,10 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import TestimonialListLtem from '../testimonial-list-item';
 import { Pagination } from 'swiper/modules';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function Testimonies() {
+    const isMobile = useIsMobile();
     const testimonies = [
         {
             message:
@@ -38,19 +40,19 @@ export default function Testimonies() {
                 </div>
 
                 <div className="mt-5 grid w-full grid-cols-3 items-center">
-                    <div className="">
-                        <blockquote className="text-secondary mt-6 text-3xl font-medium">
+                    <div className="col-span-12 lg:col-span-1">
+                        <blockquote className="text-secondary lg:mt-6 mb-5 lg:mb-0 text-3xl font-medium">
                             “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
                         </blockquote>
                     </div>
-                    <div className="col-span-2 px-10">
+                    <div className="col-span-12 lg:col-span-2 lg:px-10">
                         <img src="/images/ytube.png" alt="" />
                     </div>
                 </div>
-                <div className="mx-auto mt-5 w-full py-10">
+                <div className="mx-auto mt-5 w-full py-5 lg:py-10">
                     <Swiper
                         spaceBetween={40}
-                        slidesPerView={2}
+                        slidesPerView={isMobile?1.2:2.2}
                         loop
                         centeredSlides={false}
                         pagination={false}
@@ -58,7 +60,7 @@ export default function Testimonies() {
                         modules={[Pagination]}
                     >
                         {testimonies.map((item, index) => (
-                            <SwiperSlide  key={index} className="min-h-[300px] max-h-[354px]">
+                            <SwiperSlide key={index} className="min-h-[354px]">
                                 <TestimonialListLtem testimony={item} key={index} />
                             </SwiperSlide>
                         ))}
