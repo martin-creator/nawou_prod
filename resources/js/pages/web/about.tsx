@@ -7,7 +7,7 @@ export default function about() {
         <WebLayout>
             <Head title="About Us" />
 
-            <TitleBanner title='About Us' hasImage />
+            <TitleBanner title='About Us' />
         </WebLayout>
     );
 }
