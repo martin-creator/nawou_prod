@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
 import { Head, usePage } from '@inertiajs/react';
 
@@ -8,7 +9,8 @@ export default function ProgramDetails() {
         <WebLayout>
             <Head title={page.slug} />
 
-            <Heading title={page.slug} />
+            <TitleBanner title={page.slug} />
+
         </WebLayout>
     );
 }

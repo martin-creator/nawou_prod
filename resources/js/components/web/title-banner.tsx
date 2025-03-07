@@ -1,0 +1,20 @@
+type Props = {
+    title: string;
+    hasImage?: boolean;
+};
+
+export const TitleBanner = ({ title, hasImage }: Props) => {
+    return (
+        <div className="relative flex lg:h-[300px] h-[150px] mb-5 items-center justify-center bg-primary">
+            {hasImage && (
+                <div
+                    className="absolute inset-0 bg-[url(/images/contact.jpg)] bg-cover bg-center bg-no-repeat"
+                />
+            )}
+            <div className="absolute inset-0 bg-primary/85" />
+            <h2 className="relative z-10 scroll-m-20 text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+                {title}
+            </h2>
+        </div>
+    );
+};
