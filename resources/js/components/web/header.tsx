@@ -67,13 +67,12 @@ export default function WebHeader() {
     ];
 
     return (
-        // sticky
-        <header className="bg-primary/5 supports-[backdrop-filter]:bg-primary/5 sticky top-0 z-50 border-b backdrop-blur border-primary/10">
+        <header className="bg-white lg:bg-primary/5 sticky lg:relative top-0 z-50 border-b border-primary/10">
             <div className="mx-auto flex h-[90px] w-full items-center justify-between px-4 md:max-w-7xl">
-                    <NavMain routes={webRoutes} />
-                <div className="flex items-center">
-                    <Button className="w-full cursor-pointer h-[42px]">Donate Now</Button>
-                </div>
+                <NavMain routes={webRoutes} />
+            <div className="flex items-center">
+                <Button className="w-full cursor-pointer h-[42px]">Donate Now</Button>
+            </div>
             </div>
         </header>
     );

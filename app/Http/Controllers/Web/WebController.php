@@ -51,6 +51,24 @@ class WebController extends Controller
         return Inertia::render('web/news_and_events');
     }
 
+    // news_or_events_details
+    /**
+     * News or Events details page
+     */
+    public function news_or_events_details($type, $slug)
+    {
+        // render event if type is events
+        if($type == 'events'){
+            return Inertia::render('web/blog/event', [
+                'slug' => $slug,
+            ]);
+        }
+        // render news if type is news
+        return Inertia::render('web/blog/post', [
+            'slug' => $slug,
+        ]);
+    }
+
     /**
      * Resources page
      */
