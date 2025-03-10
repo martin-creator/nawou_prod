@@ -1,25 +1,17 @@
 import React from 'react';
 import { Button } from '../ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger } from '../ui/select';
+import YearSelect from '../year-select';
 
 type AnnualReportProps = {
     className?: string;
     title?: string;
     subtitle?: string;
+    image?: boolean;
 };
 
-function getPastYears(): number[] {
-    const currentYear = new Date().getFullYear();
-    const pastYears = [currentYear];
-    for (let i = 1; i <= 4; i++) {
-        pastYears.push(currentYear - i);
-    }
-    return pastYears;
-}
 
-export default function AnnualReport({ className = 'bg-secondary/5', title = 'Annual Report', subtitle = 'What We Achieved' }: AnnualReportProps) {
-    const pastYearsArray: number[] = getPastYears();
-    const [selectedYear, setSelectedYear] = React.useState(pastYearsArray[0]);
+export default function AnnualReport({ className = 'bg-secondary/5', title = 'Annual Report', subtitle = 'What We Achieved', image=true }: AnnualReportProps) {
+    const [selectedYear, setSelectedYear] = React.useState(new Date().getFullYear());
 
     return (
         <section className={`${className} flex w-full items-center justify-between overflow-hidden py-10 lg:max-h-[714px] lg:py-15`}>
@@ -36,22 +28,7 @@ export default function AnnualReport({ className = 'bg-secondary/5', title = 'An
                     <div className="flex flex-col lg:px-[80px]">
                         <h2 className="text-secondary mt-0 flex items-center gap-1 text-2xl font-medium">
                             Our impact in{' '}
-                            <Select onValueChange={setSelectedYear} defaultValue={selectedYear}>
-                                <Button variant={'ghost'} asChild className="text-primary hover:text-primary/90 active:text-primary/60 items-center gap-1">
-                                    <SelectTrigger className="m-0 w-auto border-none p-0 shadow-none text-primary">
-                                        {selectedYear}
-                                    </SelectTrigger>
-                                </Button>
-                                <SelectContent>
-                                    {pastYearsArray.map((year, index) => {
-                                        return (
-                                            <SelectItem value={year} key={index} className='cursor-pointer'>
-                                                {year}
-                                            </SelectItem>
-                                        );
-                                    })}
-                                </SelectContent>
-                            </Select>
+                            <YearSelect setYear={setSelectedYear} year={selectedYear} />
                         </h2>
                         <p className="text-secondary mt-4">See how we've transformed lives this past year.</p>
 
@@ -67,7 +44,7 @@ export default function AnnualReport({ className = 'bg-secondary/5', title = 'An
                     </div>
                 </div>
             </div>
-            {subtitle && (
+            {image && (
                 <div className="hidden h-full w-[700px] items-center lg:block">
                     <img src="/images/report-bg.png" alt="" className="h-[700px] w-full object-cover" />
                 </div>

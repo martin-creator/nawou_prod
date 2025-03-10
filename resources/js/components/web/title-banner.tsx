@@ -1,5 +1,5 @@
 type Props = {
-    title: string;
+    title: any;
     hasImage?: boolean;
 };
 
