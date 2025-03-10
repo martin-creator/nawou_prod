@@ -77,6 +77,15 @@ class WebController extends Controller
         return Inertia::render('web/resources');
     }
 
+    // whistleblower
+    /**
+     * Whistleblower page
+     */
+    public function whistleblower()
+    {
+        return Inertia::render('web/whistleblower');
+    }
+
     /**
      * Contact Us page
      */

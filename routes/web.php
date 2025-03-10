@@ -17,6 +17,7 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/contact-us/partner','partner')->name('partner');
     Route::get('/contact-us/volunteer','volunteer')->name('volunteer');
     Route::get('/contact-us/membership','membership')->name('membership');
+    Route::get('/contact-us/whistleblower','whistleblower')->name('whistleblower');
 
     Route::get('/donate','donate')->name('donate');
     Route::get('/shop','shop')->name('shop');

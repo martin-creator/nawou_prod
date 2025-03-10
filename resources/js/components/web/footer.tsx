@@ -27,6 +27,10 @@ export default function WebFooter() {
             title: 'Contact Us',
             route: '/contact-us',
         },
+        {
+            title: 'Whistleblower',
+            route: '/whistleblower',
+        },
     ];
     return (
         <footer className="bg-primary/5 border-primary/10 border-t pt-[60px] pb-[20px] text-gray-700 lg:pt-[30px] dark:bg-gray-900 dark:text-gray-300">
