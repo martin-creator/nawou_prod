@@ -11,12 +11,12 @@ export default function DonateBanner() {
             </p>
             <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
                 <Link aschild="true" href={route('donate')} prefetch>
-                    <Button className="text-primary h-[46px] cursor-pointer rounded-lg border-1 border-white bg-white px-8 py-3 font-semibold hover:bg-white/90">
+                    <Button className="text-primary h-[46px] cursor-pointer rounded-lg border-1 border-white bg-white px-8 py-3 w-full font-semibold hover:bg-white/90">
                         Donate
                     </Button>
                 </Link>
-                <Link aschild="true" href={route('membership')} prefetch>
-                    <Button className="h-[48px] cursor-pointer rounded-lg border-1 border-white px-8 py-3 font-semibold text-white hover:bg-white/10">
+                <Link  href={route('membership')} prefetch>
+                    <Button className="h-[48px] cursor-pointer rounded-lg border-1 border-white px-8 py-3 font-semibold text-white w-full hover:bg-white/10">
                         Partner with us
                     </Button>
                 </Link>

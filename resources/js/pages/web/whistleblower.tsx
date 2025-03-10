@@ -58,19 +58,25 @@ export default function Page() {
 
                 <div className="mt-20 grid w-full gap-6 md:grid-cols-2">
                     <div className="flex h-full flex-col justify-center gap-[40px] px-[48px]">
-                        <div className="flex flex-col gap-[16px] bg-primary/5 rounded-xl py-5 pl-6">
+                        <div className="bg-primary/5 flex flex-col gap-[16px] rounded-xl py-5 pl-6">
                             <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">Email</h2>
-                            <p className="text-[20px] font-medium text-[#585858]">Send an anonymous email to <b>[Whistleblower Email]</b>. </p>
+                            <p className="text-[20px] font-medium text-[#585858]">
+                                Send an anonymous email to <b>[Whistleblower Email]</b>.{' '}
+                            </p>
                         </div>
 
-                        <div className="flex flex-col gap-[16px] bg-primary/5 rounded-xl py-5 pl-6">
+                        <div className="bg-primary/5 flex flex-col gap-[16px] rounded-xl py-5 pl-6">
                             <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">In-Person Report</h2>
-                            <p className="text-[20px] font-medium text-[#585858]">Schedule a meeting with the Whistleblower Protection Officer at NAWOU’s office.</p>
+                            <p className="text-[20px] font-medium text-[#585858]">
+                                Schedule a meeting with the Whistleblower Protection Officer at NAWOU’s office.
+                            </p>
                         </div>
 
-                        <div className="flex flex-col gap-[16px] bg-primary/5 rounded-xl py-5 pl-6">
+                        <div className="bg-primary/5 flex flex-col gap-[16px] rounded-xl py-5 pl-6">
                             <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">Hotline</h2>
-                            <p className="text-[20px] font-medium text-[#585858]">Call our confidential reporting line at <b>[Phone Number]</b>.</p>
+                            <p className="text-[20px] font-medium text-[#585858]">
+                                Call our confidential reporting line at <b>[Phone Number]</b>.
+                            </p>
                         </div>
                     </div>
 

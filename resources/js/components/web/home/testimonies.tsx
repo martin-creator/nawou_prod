@@ -1,12 +1,17 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 // Import Swiper styles
+import { useIsMobile } from '@/hooks/use-mobile';
 import 'swiper/css';
 import 'swiper/css/pagination';
-import TestimonialListLtem from '../testimonial-list-item';
 import { Pagination } from 'swiper/modules';
-import { useIsMobile } from '@/hooks/use-mobile';
+import TestimonialListLtem from '../testimonial-list-item';
 
-export default function Testimonies() {
+type TestinonyProps = {
+    title?: string;
+    subtitle?: string;
+};
+
+export default function Testimonies({ title = 'Testimonials', subtitle = 'What They Say' }: TestinonyProps) {
     const isMobile = useIsMobile();
     const testimonies = [
         {
@@ -35,13 +40,15 @@ export default function Testimonies() {
         <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
             <div className="w-full px-5 lg:px-20">
                 <div className="py-5">
-                    <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
-                    <h2 className="text-secondary mt-4 text-4xl font-bold">Testimonials</h2>
+                    {subtitle && (
+                        <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
+                    )}
+                    <h2 className="text-secondary mt-4 text-4xl font-bold">{title}</h2>
                 </div>
 
                 <div className="mt-5 grid w-full grid-cols-3 items-center">
                     <div className="col-span-12 lg:col-span-1">
-                        <blockquote className="text-secondary lg:mt-6 mb-5 lg:mb-0 text-3xl font-medium">
+                        <blockquote className="text-secondary mb-5 text-3xl font-medium lg:mt-6 lg:mb-0">
                             “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
                         </blockquote>
                     </div>
@@ -52,7 +59,7 @@ export default function Testimonies() {
                 <div className="mx-auto mt-5 w-full py-5 lg:py-10">
                     <Swiper
                         spaceBetween={40}
-                        slidesPerView={isMobile?1.2:2.2}
+                        slidesPerView={isMobile ? 1.2 : 2.2}
                         loop
                         centeredSlides={false}
                         pagination={false}
