@@ -29,7 +29,7 @@ export default function WebFooter() {
         },
         {
             title: 'Whistleblower',
-            route: '/whistleblower',
+            route: '/contact-us/whistleblower',
         },
     ];
     return (

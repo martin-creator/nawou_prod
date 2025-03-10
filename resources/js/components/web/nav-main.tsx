@@ -79,7 +79,7 @@ export default function NavMain({ routes }: routeTypes) {
                                                                                 'hover:bg-muted/70 rounded-md px-5 py-3 transition-colors',
                                                                                 isActiveChild && 'text-primary font-medium',
                                                                             )}
-                                                                            prefetch={'hover'}
+
                                                                         >
                                                                             {child.title}
                                                                         </Link>
@@ -97,7 +97,7 @@ export default function NavMain({ routes }: routeTypes) {
                                                         'flex items-center justify-between space-x-2 rounded-md p-2 px-2',
                                                         page.url === item.route && 'text-primary bg-primary/5 hover:text-primary font-medium',
                                                     )}
-                                                    prefetch={'hover'}
+
                                                 >
                                                     <span>{item.title}</span>
                                                 </Link>
@@ -109,7 +109,7 @@ export default function NavMain({ routes }: routeTypes) {
                         </SheetContent>
                     </Sheet>
                 </div>
-                <Link href={route('home')} className="hidden lg:flex" prefetch={'hover'}>
+                <Link href={route('home')} className="hidden lg:flex" >
                     <AppLogoIcon className="max-h-13 w-full max-w-24" />
                 </Link>
             </>
@@ -148,7 +148,7 @@ export default function NavMain({ routes }: routeTypes) {
                                                         aschild={'true'}
                                                         key={indx}
                                                         cacheFor={['30s', '1m']}
-                                                        prefetch={'hover'}
+
                                                         className="w-full cursor-pointer items-center justify-between"
                                                     >
                                                         {child.title}
@@ -169,7 +169,7 @@ export default function NavMain({ routes }: routeTypes) {
                                             'group hover:bg-primary/5 hover:text-primary data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 text-md inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50',
                                             page.url === item.route && activeItemStyles,
                                         )}
-                                        prefetch={'hover'}
+
                                         cacheFor={['30s', '1m']}
                                     >
                                         {item.title}

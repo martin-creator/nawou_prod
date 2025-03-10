@@ -18,11 +18,11 @@ type ItemProps = {
 
 function createSlug(sentence: string) {
     return sentence
-        .toLowerCase() // Convert to lowercase
-        .replace(/[^\w\s-]/g, '') // Remove special characters except spaces and hyphens
-        .replace(/\s+/g, '-') // Replace spaces with hyphens
-        .replace(/-+/g, '-') // Remove multiple hyphens
-        .trim(); // Trim any trailing or leading hyphens
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .trim();
 }
 
 const BlogEventListItem = ({ item, className = 'max-h-[200px]', descriptionClass = 'line-clamp-2' }: ItemProps) => {
