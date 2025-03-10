@@ -14,6 +14,10 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/news-and-events/{type}/{slug}','news_or_events_details')->name('news_or_events_details');
     Route::get('/resources','resources')->name('resources');
     Route::get('/contact-us','contact_us')->name('contact_us');
+    Route::get('/contact-us/partner','partner')->name('partner');
+    Route::get('/contact-us/volunteer','volunteer')->name('volunteer');
+    Route::get('/contact-us/membership','membership')->name('membership');
+
     Route::get('/donate','donate')->name('donate');
     Route::get('/shop','shop')->name('shop');
 });

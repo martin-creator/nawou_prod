@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
 import { Head } from '@inertiajs/react';
 import React from 'react'
@@ -8,7 +9,7 @@ export default function donate() {
         <WebLayout>
             <Head title="Donate" />
 
-            <Heading title='Donate' />
+            <TitleBanner title='Donate' />
         </WebLayout>
     );
 }

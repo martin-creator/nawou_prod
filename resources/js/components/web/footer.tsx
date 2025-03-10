@@ -2,9 +2,32 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Link, usePage } from '@inertiajs/react';
 import AppLogoIcon from '../app-logo-icon';
+import { cn } from '@/lib/utils';
 
 export default function WebFooter() {
-    const page = usePage().props;
+    const page = usePage();
+    const footerRoutes = [
+        {
+            title: 'About',
+            route: '/about',
+        },
+        {
+            title: 'News and Events',
+            route: '/news-and-events',
+        },
+        {
+            title: 'Resources',
+            route: '/resources',
+        },
+        {
+            title: 'Donate',
+            route: '/donate',
+        },
+        {
+            title: 'Contact Us',
+            route: '/contact-us',
+        },
+    ];
     return (
         <footer className="bg-primary/5 border-primary/10 border-t pt-[60px] pb-[20px] text-gray-700 lg:pt-[30px] dark:bg-gray-900 dark:text-gray-300">
             <div className="mx-auto px-4 md:max-w-7xl">
@@ -15,17 +38,17 @@ export default function WebFooter() {
                             <AppLogoIcon className="mb-4 h-[80px] w-[125px]" />
                         </Link>
                         <div className="flex flex-col gap-1">
-                            <p className="text-sm">
+                            <p className="text-[16px]">
                                 <strong className="font-medium">Address:</strong> Plot 1 Coronation Rd, Bakuli Old Kampala, off Hoima Road.
                             </p>
-                            <p className="text-sm">
-                                <strong className="font-medium">Phone:</strong> +256 (0) 414 258963, +256 (0) 752 312303 or 780 257961
+                            <p className="text-[16px]">
+                                <strong className="font-semibold">Phone:</strong> +256 (0) 414 258963, +256 (0) 752 312303 or 780 257961
                             </p>
-                            <p className="text-sm">
-                                <strong className="font-medium">Postal Address:</strong> P.O.Box 1663, Kampala Uganda
+                            <p className="text-[16px]">
+                                <strong className="font-semibold">Postal Address:</strong> P.O.Box 1663, Kampala Uganda
                             </p>
-                            <p className="text-sm">
-                                <strong className="font-medium">Email:</strong>{' '}
+                            <p className="text-[16px]">
+                                <strong className="font-semibold">Email:</strong>{' '}
                                 <a href="mailto:nawou@nawouganda.org" className="text-primary hover:underline">
                                     nawou@nawouganda.org
                                 </a>
@@ -35,24 +58,24 @@ export default function WebFooter() {
                         {/* Social Icons */}
                         <div className="mt-4 flex space-x-4">
                             <a href="#" className="hover:text-primary text-gray-600">
-                                <img src="/images/facebook.png" className="w-6 hover:w-6.5" />
+                                <img src="/images/facebook.png" className="w-6" />
                             </a>
                             <a
                                 href="https://www.linkedin.com/company/national-association-of-women-s-organizations-in-uganda-nawou/"
                                 className="hover:text-primary text-gray-600"
                             >
-                                <img src="/images/linkedin.png" className="w-6 hover:w-6.5" />
+                                <img src="/images/linkedin.png" className="w-6" />
                             </a>
 
                             <a href="https://x.com/NAWOUga" className="hover:text-primary text-gray-600">
-                                <img src="/images/x-twitter.png" className="w-6 hover:w-6.5" />
+                                <img src="/images/x-twitter.png" className="w-6" />
                             </a>
                             <a href="#" className="hover:text-primary text-gray-600">
-                                <img src="/images/youtube.png" className="w-6 hover:w-6.5" />
+                                <img src="/images/youtube.png" className="w-6" />
                             </a>
 
                             <a href="https://www.instagram.com/nawouganda" className="hover:text-primary text-gray-600">
-                                <img src="/images/instagram.png" className="w-6 hover:w-6.5" />
+                                <img src="/images/instagram.png" className="w-6" />
                             </a>
                         </div>
                     </div>
@@ -61,21 +84,13 @@ export default function WebFooter() {
                     <div className="pt-8 lg:pt-0">
                         <h3 className="mb-2 text-lg font-semibold">Links</h3>
                         <ul className="space-y-2">
-                            <li>
-                                <a href="#" className="hover:text-primary">
-                                    About
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" className="hover:text-primary">
-                                    Programs
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#" className="hover:text-primary">
-                                    News and Events
-                                </a>
-                            </li>
+                            {footerRoutes.map((item, ind) => (
+                                <li key={ind}>
+                                    <Link href={item.route} className={cn("hover:text-primary hover:underline text-[18px]",page.url === item.route&&'text-primary')}>
+                                        {item.title}
+                                    </Link>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
@@ -84,13 +99,13 @@ export default function WebFooter() {
                         <h3 className="mb-0 text-lg font-semibold">Subscribe to our Newsletter</h3>
                         <p className="mb-3 text-xs">To get updates delivered straight to your inbox</p>
                         <div className="space-y-3">
-                            <Input type="text" placeholder="Name" className="border-primary/10 h-[42px] bg-white shadow-none dark:bg-gray-800" />
+                            <Input type="text" placeholder="Your Name" className="border-primary/10 h-[50px] bg-white shadow-none dark:bg-gray-800" />
                             <Input
                                 type="email"
-                                placeholder="Email address"
-                                className="border-primary/10 h-[42px] bg-white shadow-none dark:bg-gray-800"
+                                placeholder="Your Email"
+                                className="border-primary/10 h-[50px] bg-white shadow-none dark:bg-gray-800"
                             />
-                            <Button className="bg-primary hover:bg-primary/90 h-[52px] w-full">Subscribe Now</Button>
+                            <Button className="bg-primary hover:bg-primary/90 h-[42px] w-full">Subscribe Now</Button>
                         </div>
                     </div>
                 </div>
@@ -100,7 +115,7 @@ export default function WebFooter() {
                     <p className="text-md font-medium">
                         &copy; Copyright {new Date().getFullYear()}. All rights reserved by{' '}
                         <Link href={route('home')} className="text-primary">
-                            {page.name}
+                            {page.props?.name}
                         </Link>
                     </p>
                 </div>

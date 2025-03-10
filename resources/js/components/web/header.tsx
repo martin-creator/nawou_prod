@@ -1,6 +1,6 @@
+import { Link } from '@inertiajs/react';
 import { Button } from '../ui/button';
 import NavMain from './nav-main';
-import MobileNav from './nav-mobile';
 
 export default function WebHeader() {
     const webRoutes = [
@@ -47,16 +47,16 @@ export default function WebHeader() {
             route: '/contact-us',
             children: [
                 {
+                    title: 'Contact Us',
+                    route: '/contact-us',
+                },
+                {
                     title: 'Partner with Us',
                     route: '/contact-us/partner',
                 },
                 {
                     title: 'Volunteer',
                     route: '/contact-us/volunteer',
-                },
-                {
-                    title: 'Donate',
-                    route: '/contact-us/donate',
                 },
                 {
                     title: 'Be a Member',
@@ -67,12 +67,14 @@ export default function WebHeader() {
     ];
 
     return (
-        <header className="bg-white lg:bg-primary/5 sticky lg:relative top-0 z-50 border-b border-primary/10">
+        <header className="lg:bg-primary/5 border-primary/10 sticky top-0 z-50 border-b bg-white lg:relative">
             <div className="mx-auto flex h-[90px] w-full items-center justify-between px-4 md:max-w-7xl">
                 <NavMain routes={webRoutes} />
-            <div className="flex items-center">
-                <Button className="w-full cursor-pointer h-[42px]">Donate Now</Button>
-            </div>
+                <div className="flex items-center">
+                    <Link aschild="true" href={route('donate')} prefetch>
+                        <Button className="h-[42px] w-full cursor-pointer">Donate Now</Button>
+                    </Link>
+                </div>
             </div>
         </header>
     );

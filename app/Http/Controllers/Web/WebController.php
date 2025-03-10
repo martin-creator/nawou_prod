@@ -95,6 +95,31 @@ class WebController extends Controller
 
 
     /**
+     * Partner page
+     */
+    public function partner()
+    {
+        return Inertia::render('web/partner_with_us');
+    }
+
+    /**
+     * Voluteer page
+     */
+    public function volunteer()
+    {
+        return Inertia::render('web/volunteer');
+    }
+
+    /**
+     * Membership page
+     */
+    public function membership()
+    {
+        return Inertia::render('web/membership');
+    }
+
+
+    /**
      * Shop page
      */
     public function shop()

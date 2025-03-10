@@ -1,10 +1,4 @@
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuList,
-    NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu';
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { Link, usePage } from '@inertiajs/react';
@@ -13,12 +7,13 @@ import { ChevronDownIcon, Menu } from 'lucide-react';
 import AppLogoIcon from '../app-logo-icon';
 import { Accordion, AccordionContent, AccordionItem } from '../ui/accordion';
 import { Button } from '../ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
 type routeTypes = {
     routes: Array<{ route: string; title: string; children?: Array<{ route: string; title: string }> }>;
 };
 
-const activeItemStyles = 'font-medium text-primary hover:bg-primary/5 hover:text-primary text-md';
+const activeItemStyles = 'font-medium text-primary hover:bg-primary/5 hover:text-primary text-md cursor-pointer';
 
 export default function NavMain({ routes }: routeTypes) {
     const page = usePage();
@@ -38,7 +33,7 @@ export default function NavMain({ routes }: routeTypes) {
                                 <AppLogoIcon className="h-6 w-10 fill-current text-black dark:text-white" />
                             </SheetHeader>
                             <div className="mt-6 flex h-full flex-1 flex-col space-y-4">
-                                <div className="flex h-full flex-col justify-between text-md">
+                                <div className="text-md flex h-full flex-col justify-between">
                                     <div className="flex flex-col space-y-4 px-3">
                                         {routes?.map((item, index) => {
                                             // Check if the current route or its children are active
@@ -58,7 +53,7 @@ export default function NavMain({ routes }: routeTypes) {
                                                         <AccordionTrigger
                                                             className={cn(
                                                                 'flex w-full justify-between rounded-md px-0 py-2 transition-colors',
-                                                                isActiveParent && 'bg-primary/10 text-primary font-medium px-3',
+                                                                isActiveParent && 'bg-primary/10 text-primary px-3 font-medium',
                                                             )}
                                                         >
                                                             <span>{item.title}</span>
@@ -73,7 +68,7 @@ export default function NavMain({ routes }: routeTypes) {
                                                             />
                                                         </AccordionTrigger>
                                                         <AccordionContent>
-                                                            <div className="flex flex-col w-full">
+                                                            <div className="flex w-full flex-col">
                                                                 {item.children.map((child, indx) => {
                                                                     const isActiveChild = page.url === child.route;
                                                                     return (
@@ -122,39 +117,56 @@ export default function NavMain({ routes }: routeTypes) {
             {/* Desktop Navigation */}
             <div className="hidden h-full items-center space-x-6 lg:flex">
                 <NavigationMenu className="flex h-full items-stretch">
-                    <NavigationMenuList className="flex h-full items-stretch space-x-2 bg-danger">
+                    <NavigationMenuList className="flex h-full items-stretch space-x-2">
                         {routes.map((item, index) => (
                             <NavigationMenuItem key={index} className="relative flex h-full items-center border-0">
                                 {item?.children ? (
-                                    <div className="shadow-none">
-                                        <NavigationMenuTrigger className={page.url.startsWith(item.route) ? activeItemStyles : 'text-md hover:bg-primary/5 hover:text-primary cursor-pointer text-center align-center justify-center'}>
-                                            {item.title}
-                                        </NavigationMenuTrigger>
-                                        <NavigationMenuContent className="border-0">
-                                            <div className="grid w-[800px] grid-cols-2 p-3  border-0 text-center align-center justify-center">
-                                                {item.children.map((child, indx) => (
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <NavigationMenuTrigger
+                                                className={
+                                                    page.url.startsWith(item.route)
+                                                        ? activeItemStyles
+                                                        : 'text-md hover:text-primary align-center cursor-pointer justify-center text-center'
+                                                }
+                                            >
+                                                {item.title}
+                                            </NavigationMenuTrigger>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent className="mt-2 flex w-full min-w-50 flex-col gap-1 rounded-md bg-white shadow-md">
+                                            {item.children.map((child, indx) => (
+                                                <DropdownMenuItem
+                                                    asChild
+                                                    key={indx}
+                                                    className={cn(
+                                                        'group hover:bg-primary/5 hover:text-primary text-md inline-flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-2 transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50',
+                                                        page.url === child.route && activeItemStyles,
+                                                    )}
+                                                >
                                                     <Link
                                                         href={child.route}
-                                                        className={cn(
-                                                            'group hover:bg-primary/5 hover:text-primary data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50  inline-flex h-9 w-full w-max rounded-md px-4 py-2 text-md transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 w-full',
-                                                            page.url === child.route && activeItemStyles,
-                                                        )}
+                                                        aschild={'true'}
                                                         key={indx}
                                                         cacheFor={['30s', '1m']}
                                                         prefetch={'hover'}
+                                                        className="w-full cursor-pointer items-center justify-between"
                                                     >
                                                         {child.title}
+                                                        {/* <ChevronRight
+                                                        size={15}
+                                                        className={cn('hover:text-primary', page.url === child.route && activeItemStyles)}
+                                                    /> */}
                                                     </Link>
-                                                ))}
-                                            </div>
-                                        </NavigationMenuContent>
-                                    </div>
+                                                </DropdownMenuItem>
+                                            ))}
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
                                 ) : (
                                     <Link
                                         href={item.route}
                                         key={index}
                                         className={cn(
-                                            'group hover:bg-primary/5 hover:text-primary data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-md transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50',
+                                            'group hover:bg-primary/5 hover:text-primary data-[active=true]:bg-accent/50 data-[state=open]:bg-accent/50 data-[active=true]:text-accent-foreground ring-ring/10 dark:ring-ring/20 dark:outline-ring/40 outline-ring/50 text-md inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 transition-[color,box-shadow] focus-visible:ring-4 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50',
                                             page.url === item.route && activeItemStyles,
                                         )}
                                         prefetch={'hover'}
