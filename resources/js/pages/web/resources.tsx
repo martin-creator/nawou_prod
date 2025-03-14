@@ -1,4 +1,6 @@
+import PhotoGallery from '@/components/photo-gallery';
 import { Button } from '@/components/ui/button';
+import VideoGallery from '@/components/video-gallery';
 import AnnualReport from '@/components/web/annual-report';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
@@ -12,7 +14,7 @@ export default function resources() {
                 'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
             download_link_text: 'Download Pdf',
             thumbnail: '/images/news.jpg',
-            download_link:"#download"
+            download_link: '#download',
         },
         {
             title: 'Adult Literacy Training Manual',
@@ -20,7 +22,7 @@ export default function resources() {
                 'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
             download_link_text: 'Download Pdf',
             thumbnail: '/images/news.jpg',
-            download_link:"#download"
+            download_link: '#download',
         },
         {
             title: 'Adult Literacy Training Manual',
@@ -28,7 +30,7 @@ export default function resources() {
                 'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
             download_link_text: 'Download Pdf',
             thumbnail: '/images/news.jpg',
-            download_link:"#download"
+            download_link: '#download',
         },
     ];
 
@@ -75,6 +77,13 @@ export default function resources() {
                         </div>
                     ))}
                 </div>
+            </section>
+
+            {/* gallery */}
+            <section className={`flex flex-col gap-10 px-[10px] py-5 lg:px-[104px] lg:py-5`}>
+                <h2 className="text-secondary mt-4 text-[32px] font-bold">Media Gallery</h2>
+                <VideoGallery />
+                <PhotoGallery />
             </section>
         </WebLayout>
     );
