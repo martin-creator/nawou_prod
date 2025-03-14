@@ -1,9 +1,12 @@
+import { ReactNode } from "react";
+
 type Props = {
-    title: any;
+    title: string;
     hasImage?: boolean;
+    rightElement?: ReactNode
 };
 
-export const TitleBanner = ({ title, hasImage }: Props) => {
+export const TitleBanner = ({ title, hasImage,rightElement }: Props) => {
     return (
         <div className="relative flex lg:h-[300px] h-[150px] mb-5 items-center justify-center bg-primary p-x-5">
             {hasImage && (
@@ -15,6 +18,7 @@ export const TitleBanner = ({ title, hasImage }: Props) => {
             <h2 className="relative z-10 scroll-m-20 text-4xl lg:text-5xl font-semibold tracking-tight text-white text-center">
                 {title}
             </h2>
+            {rightElement}
         </div>
     );
 };

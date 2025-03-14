@@ -77,6 +77,15 @@ class WebController extends Controller
         return Inertia::render('web/resources');
     }
 
+    // annual_report
+    /**
+     * Annual Report page
+     */
+    public function annual_report()
+    {
+        return Inertia::render('web/annual-report');
+    }
+
     // whistleblower
     /**
      * Whistleblower page

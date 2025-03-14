@@ -9,9 +9,10 @@ import TestimonialListLtem from '../testimonial-list-item';
 type TestinonyProps = {
     title?: string;
     subtitle?: string;
+    simple?: boolean;
 };
 
-export default function Testimonies({ title = 'Testimonials', subtitle = 'What They Say' }: TestinonyProps) {
+export default function Testimonies({ title = 'Testimonials', subtitle = 'What They Say', simple = false }: TestinonyProps) {
     const isMobile = useIsMobile();
     const testimonies = [
         {
@@ -39,23 +40,26 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
     return (
         <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
             <div className="w-full px-5 lg:px-20">
-                <div className="py-5">
+                <div className={simple?"py-0":"py-5"}>
                     {subtitle && (
                         <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
                     )}
-                    <h2 className="text-secondary mt-4 text-4xl font-bold">{title}</h2>
+                    <h2 className={`text-secondary text-4xl ${simple ? 'font-semibold' : 'mt-4 font-bold'}`}>{title}</h2>
                 </div>
-
-                <div className="mt-5 grid w-full grid-cols-3 items-center">
-                    <div className="col-span-12 lg:col-span-1">
-                        <blockquote className="text-secondary mb-5 text-3xl font-medium lg:mt-6 lg:mb-0">
-                            “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
-                        </blockquote>
-                    </div>
-                    <div className="col-span-12 lg:col-span-2 lg:px-10">
-                        <img src="/images/ytube.png" alt="" />
-                    </div>
-                </div>
+                {!simple && (
+                    <>
+                        <div className="mt-5 grid w-full grid-cols-3 items-center">
+                            <div className="col-span-12 lg:col-span-1">
+                                <blockquote className="text-secondary mb-5 text-3xl font-medium lg:mt-6 lg:mb-0">
+                                    “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
+                                </blockquote>
+                            </div>
+                            <div className="col-span-12 lg:col-span-2 lg:px-10">
+                                <img src="/images/ytube.png" alt="" />
+                            </div>
+                        </div>
+                    </>
+                )}
                 <div className="mx-auto mt-5 w-full py-5 lg:py-10">
                     <Swiper
                         spaceBetween={40}
@@ -73,9 +77,11 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                         ))}
                     </Swiper>
                 </div>
-                <div className="w-full pt-20 text-center">
-                    <p>Support More Women Like Amina – Shop, Donate, or Partner with Us!</p>
-                </div>
+                {!simple && (
+                    <div className="w-full pt-20 text-center">
+                        <p>Support More Women Like Amina – Shop, Donate, or Partner with Us!</p>
+                    </div>
+                )}
             </div>
         </section>
     );

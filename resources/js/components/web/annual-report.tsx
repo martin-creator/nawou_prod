@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import React from 'react';
 import { Button } from '../ui/button';
 import YearSelect from '../year-select';
@@ -9,8 +10,12 @@ type AnnualReportProps = {
     image?: boolean;
 };
 
-
-export default function AnnualReport({ className = 'bg-secondary/5', title = 'Annual Report', subtitle = 'What We Achieved', image=true }: AnnualReportProps) {
+export default function AnnualReport({
+    className = 'bg-secondary/5',
+    title = 'Annual Report',
+    subtitle = 'What We Achieved',
+    image = true,
+}: AnnualReportProps) {
     const [selectedYear, setSelectedYear] = React.useState(new Date().getFullYear());
 
     return (
@@ -27,18 +32,19 @@ export default function AnnualReport({ className = 'bg-secondary/5', title = 'An
                     <img src="/images/books.png" alt="" className="w-[360px]" />
                     <div className="flex flex-col lg:px-[80px]">
                         <h2 className="text-secondary mt-0 flex items-center gap-1 text-2xl font-medium">
-                            Our impact in{' '}
-                            <YearSelect setYear={setSelectedYear} year={selectedYear} />
+                            Our impact in <YearSelect setYear={setSelectedYear} year={selectedYear} />
                         </h2>
                         <p className="text-secondary mt-4">See how we've transformed lives this past year.</p>
 
                         <div className="mt-6 flex flex-col justify-center gap-4 lg:flex-row">
-                            <Button
-                                variant="outline"
-                                className="hover:bg-primary/2 border-primary hover:text-primary text-primary h-[42px] rounded-lg bg-white px-10 py-2 lg:h-[46px]"
-                            >
-                                View Full Report
-                            </Button>
+                            <Link className="w-full" href={route('annual_report')}>
+                                <Button
+                                    variant="outline"
+                                    className="hover:bg-primary/2 border-primary hover:text-primary text-primary h-[42px] w-full rounded-lg bg-white px-10 py-2 lg:h-[46px]"
+                                >
+                                    View Full Report
+                                </Button>
+                            </Link>
                             <Button className="h-[42px] rounded-lg px-10 py-2 lg:h-[46px]">Download Report</Button>
                         </div>
                     </div>

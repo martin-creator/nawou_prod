@@ -13,6 +13,7 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/news-and-events','news_and_events')->name('news_and_events');
     Route::get('/news-and-events/{type}/{slug}','news_or_events_details')->name('news_or_events_details');
     Route::get('/resources','resources')->name('resources');
+    Route::get('/resources/annual-report','annual_report')->name('annual_report');
     Route::get('/contact-us','contact_us')->name('contact_us');
     Route::get('/contact-us/partner','partner')->name('partner');
     Route::get('/contact-us/volunteer','volunteer')->name('volunteer');
