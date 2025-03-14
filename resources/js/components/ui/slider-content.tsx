@@ -17,7 +17,7 @@ const SliderContent = ({children, title}:SliderContentProps) => {
   return (
     <div className="mx-auto w-full">
             <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-[28px] font-semibold text-[#585858]">{title}</h2>
+                <h2 className="text-[24px] lg:text-[28px] font-semibold text-[#585858]">{title}</h2>
                 <div>
                     <Button
                         variant={'ghost'}
