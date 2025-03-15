@@ -1,15 +1,12 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { Head } from '@inertiajs/react';
+
 import HandMade from './_partials/economic/handmade';
 import WomenAtWork from './_partials/economic/women-at-work';
 
 export default function ProgramPage() {
-    const page = usePage().props;
-
-    const [activeTab, setActiveTab] = useState('women_at_work');
     return (
         <WebLayout>
             <Head title={'Economic Empowerment'} />
