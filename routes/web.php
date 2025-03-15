@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Web\WebController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,11 +29,12 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/shop','shop')->name('shop');
 });
 
+
 // Admin routes
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
+    Route::controller(ContentController::class)->group(function(){
+        Route::get('/', 'dashboard')->name('dashboard');
+    });
 });
 
 require __DIR__.'/settings.php';
