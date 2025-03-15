@@ -65,7 +65,7 @@ const AnnualReport = () => {
                             key={index}
                             className="bg-secondary/5 flex h-full w-full flex-col items-center justify-center rounded-[20px] px-6 py-5 text-center shadow-md"
                         >
-                            <h2 className="text-secondary text-5xl font-semibold sm:text-6xl">{stat.value}</h2>
+                            <h2 className="text-secondary text-3xl font-semibold lg:text-4xl">{stat.value}</h2>
                             <p className="mt-2 w-full max-w-[251px] text-lg text-gray-600 sm:text-xl">{stat.caption}</p>
                         </div>
                     ))}

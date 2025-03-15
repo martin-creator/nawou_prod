@@ -9,7 +9,11 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/','home')->name('home');
     Route::get('/about','about')->name('about');
     Route::get('/programs','programs')->name('programs');
-    Route::get('/programs/{slug}','program_details')->name('programs.show');
+    Route::get('/programs/economic-empowerment','economic_empowerment')->name('programs.economic');
+    Route::get('/programs/advocacy-leadership','advocacy_leadership')->name('programs.advocacy');
+    Route::get('/programs/health-wellbeing','health_wellbeing')->name('programs.health');
+    Route::get('/programs/education-skills','education_skills')->name('programs.education');
+
     Route::get('/news-and-events','news_and_events')->name('news_and_events');
     Route::get('/news-and-events/{type}/{slug}','news_or_events_details')->name('news_or_events_details');
     Route::get('/resources','resources')->name('resources');

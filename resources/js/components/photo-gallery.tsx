@@ -36,7 +36,7 @@ export default function PhotoGallery() {
                                 <Dialog>
                                     <DialogTrigger
                                         onClick={() => setSelectedImage(image.url)}
-                                        className="h-full text-left w-full cursor-pointer rounded-lg"
+                                        className="h-full w-full cursor-pointer rounded-lg text-left"
                                     >
                                         <img
                                             src={image.url}
@@ -47,9 +47,9 @@ export default function PhotoGallery() {
                                         />
                                         <p className="hidden text-[#585858] md:block">{image.caption}</p>
                                     </DialogTrigger>
-                                    <DialogContent className="max-w-3xl p-2">
+                                    <DialogContent className="p-2 md:max-w-3xl max-h-[calc(100%-90px)] overflow-y-auto">
                                         <DialogTitle>{image.caption}</DialogTitle>
-                                        {selectedImage && <img src={selectedImage} alt="Preview" className="w-full rounded-lg" />}
+                                        {selectedImage && <img src={selectedImage} alt="Preview" className="w-full h-full rounded-lg" />}
                                     </DialogContent>
                                 </Dialog>
                             </div>

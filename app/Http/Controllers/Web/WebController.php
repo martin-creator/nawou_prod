@@ -32,16 +32,38 @@ class WebController extends Controller
         return Inertia::render('web/programs');
     }
 
-    // program_details
     /**
-     * Programs details page
+     * Economic Empowerment page
      */
-    public function program_details($slug)
+    public function economic_empowerment()
     {
-        return Inertia::render('web/programs/index', [
-            'slug' => $slug,
-        ]);
+        return Inertia::render('web/programs/economic-empowerment');
     }
+
+    /**
+     * Advocacy Leadership page
+     */
+    public function advocacy_leadership()
+    {
+        return Inertia::render('web/programs/advocacy-leadership');
+    }
+
+    /**
+     * Health and Wellbeing page
+     */
+    public function health_wellbeing()
+    {
+        return Inertia::render('web/programs/health-wellbeing');
+    }
+
+    /**
+     * Education and Skills page
+     */
+    public function education_skills()
+    {
+        return Inertia::render('web/programs/education-skills');
+    }
+
 
     /**
      * News and Events page
