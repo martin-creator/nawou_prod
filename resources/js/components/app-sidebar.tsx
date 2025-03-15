@@ -4,23 +4,53 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
+import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, Rss, Speech } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
-        url: '/dashboard',
+        url: '/admin',
         icon: LayoutGrid,
+    },
+    {
+        title: 'News & Blogs',
+        url: '/admin/news-blog',
+        icon: Rss,
+    },
+    {
+        title: 'About Us', // Team, Video link, FaQs, Testimonials
+        url: '/admin/about',
+        icon: BookOpenText,
+    },
+    {
+        title: 'Reports', // years, files to download, stats
+        url: '/admin/reports',
+        icon: FileText,
+    },
+    {
+        title: 'Training Materials', // years, files to download, stats
+        url: '/admin/training-materials',
+        icon: FileStack,
+    },
+    {
+        title: 'Gallery', // videos, images
+        url: '/admin/gallery',
+        icon: Images,
+    },
+    {
+        title: 'Contact & Whistleblower', // videos, images
+        url: '/admin/contact',
+        icon: Speech,
     },
 ];
 
 const footerNavItems: NavItem[] = [
-    // {
-    //     title: 'Repository',
-    //     url: 'https://github.com/laravel/react-starter-kit',
-    //     icon: Folder,
-    // }
+    {
+        title: 'Website Preview',
+        url: route('home'),
+        icon: Globe,
+    }
 ];
 
 export function AppSidebar() {

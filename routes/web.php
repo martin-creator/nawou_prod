@@ -3,7 +3,6 @@
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Web\WebController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 // Website routes
 Route::controller(WebController::class)->group(function(){
