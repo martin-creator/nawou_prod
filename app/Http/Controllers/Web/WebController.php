@@ -3,6 +3,10 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\AnnualReport;
+use App\Models\BlogOrNews;
+use App\Models\Gallery;
+use App\Models\TrainingManual;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -79,15 +83,24 @@ class WebController extends Controller
      */
     public function news_or_events_details($type, $slug)
     {
+        $data = BlogOrNews::where('slug', $slug)->first();
+        $related = BlogOrNews::where('type', $type)->where('slug', '!=', $slug)->latest()->limit(3)->get();
+        if(!$data){
+            abort(404);
+        }
         // render event if type is events
         if($type == 'events'){
             return Inertia::render('web/blog/event', [
                 'slug' => $slug,
+                'event' => $data,
+                'related' => $related,
             ]);
         }
         // render news if type is news
         return Inertia::render('web/blog/post', [
             'slug' => $slug,
+            'post' => $data,
+            'related' => $related,
         ]);
     }
 
@@ -96,16 +109,37 @@ class WebController extends Controller
      */
     public function resources()
     {
-        return Inertia::render('web/resources');
+        $manuals = Inertia::defer(fn () => TrainingManual::latest()->get());
+        $gallery = Inertia::defer(fn () => Gallery::latest()->get()->groupBy('type'));
+        return Inertia::render('web/resources', [
+            'manuals' => $manuals,
+            'gallery' => $gallery,
+        ]);
+    }
+
+    // resource_download
+    /**
+     * Download resource
+     */
+    public function resource_download(Request $request, TrainingManual $resource)
+    {
+        return $resource->downloadFile();
     }
 
     // annual_report
     /**
      * Annual Report page
      */
-    public function annual_report()
+    public function annual_report(Request $request)
     {
-        return Inertia::render('web/annual-report');
+        $reportId = $request->query('report');
+        $report = AnnualReport::find($reportId);
+        if(!$report){
+            $report = AnnualReport::orderBy('year','desc')->first();
+        }
+        return Inertia::render('web/annual-report', [
+            'report' => $report,
+        ]);
     }
 
     // whistleblower

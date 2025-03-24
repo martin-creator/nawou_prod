@@ -4,35 +4,13 @@ import VideoGallery from '@/components/video-gallery';
 import AnnualReport from '@/components/web/annual-report';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head, Link } from '@inertiajs/react';
+import { Deferred, Head, usePage } from '@inertiajs/react';
+import { Loader } from 'lucide-react';
 
 export default function resources() {
-    const resourceData = [
-        {
-            title: 'Adult Literacy Training Manual',
-            description:
-                'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
-            download_link_text: 'Download Pdf',
-            thumbnail: '/images/news.jpg',
-            download_link: '#download',
-        },
-        {
-            title: 'Adult Literacy Training Manual',
-            description:
-                'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
-            download_link_text: 'Download Pdf',
-            thumbnail: '/images/news.jpg',
-            download_link: '#download',
-        },
-        {
-            title: 'Adult Literacy Training Manual',
-            description:
-                'This is a book to be used by facilitators leading adult learners in Luganda. You will be assisting the participants to learn reading, writing and numeracy, and how to bring about change in their daily lives.',
-            download_link_text: 'Download Pdf',
-            thumbnail: '/images/news.jpg',
-            download_link: '#download',
-        },
-    ];
+    const { manuals, gallery } = usePage().props;
+
+    console.log('Manuals', manuals);
 
     return (
         <WebLayout>
@@ -52,38 +30,49 @@ export default function resources() {
 
             <section className={`px-[10px] pt-5 lg:px-[104px] lg:pt-5`}>
                 <h2 className="text-secondary mt-4 text-[32px] font-bold">Training Manuals and Guides</h2>
-
-                <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-                    {resourceData.map((item, index) => (
-                        <div
-                            className={`hover:border-secondary/10 border-secondary/5 flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-white`}
-                            key={index}
-                        >
-                            <div className="relative">
-                                <img src={item.thumbnail} alt={item.title} className={`max-h-[264px] w-full object-fill`} />
-                                <div className="p-[20px]">
-                                    <h2 className="text-secondary text-md mt-[8px] lg:text-xl">{item.title}</h2>
-                                    <p className={`mt-[8px] text-[#585858]`}>{item.description}</p>
+                <Deferred data={'manuals'} fallback={<Loader className="animate-spin" />}>
+                    <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
+                        {manuals?.map((item, index) => (
+                            <a
+                                href={item.file}
+                                target="_blank"
+                                className={`hover:border-secondary/10 border-secondary/5 flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-white`}
+                                key={index}
+                            >
+                                <div className="relative">
+                                    <img
+                                        src={item.image || `/images/placeholder.png`}
+                                        alt={item.title}
+                                        className={`h-full max-h-[264px] w-full bg-gray-100 object-cover`}
+                                    />
+                                    <div className="p-[20px]">
+                                        <h2 className="text-secondary text-md mt-[8px] lg:text-xl">{item.title}</h2>
+                                        <p className={`mt-[8px] text-[#585858]`}>{item.description}</p>
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div className="pt-[12px] pb-[20px] pl-[20px]">
-                                <Link href={item.download_link}>
-                                    <Button className="border-primary text-primary hover:text-primary m-0 p-0" variant={'link'}>
-                                        {item.download_link_text}
-                                    </Button>
-                                </Link>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                                <div className="pt-[12px] pb-[20px] pl-[20px]">
+                                    <a href={item.file} role="button" download={item.title}>
+                                        <Button className="border-primary text-primary hover:text-primary m-0 p-0" variant={'link'}>
+                                            Download File
+                                        </Button>
+                                    </a>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </Deferred>
             </section>
 
             {/* gallery */}
             <section className={`flex flex-col gap-10 px-[10px] py-5 lg:px-[104px] lg:py-5`}>
                 <h2 className="text-secondary mt-4 text-[32px] font-bold">Media Gallery</h2>
-                <VideoGallery />
-                <PhotoGallery />
+                <Deferred data={'gallery'} fallback={<Loader className="animate-spin" />}>
+                    <>
+                        <VideoGallery videos={gallery?.video} />
+                        <PhotoGallery gallery={gallery?.image} />
+                    </>
+                </Deferred>
             </section>
         </WebLayout>
     );

@@ -5,12 +5,47 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head } from '@inertiajs/react';
-import { UploadCloud } from 'lucide-react';
-import React from 'react';
+import { Head, useForm } from '@inertiajs/react';
+import { LoaderCircle, UploadCloud } from 'lucide-react';
+import React, { FormEventHandler } from 'react';
+import { toast } from 'sonner';
 
 export default function Page() {
     const [anon, setAnon] = React.useState(true);
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: '',
+        email: '',
+        what_happened: '',
+        where_it_happened: '',
+        who_was_involved: '',
+        evidence_file: null,
+    });
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('whistleblowers'), {
+            onSuccess: () =>
+                toast.success(`Whistle Blown!`, {
+                    description: 'Thank you for taking the time to report this. We have received your submission and will take appropriate action.',
+                    closeButton: true,
+                }),
+            onError: (errors) => {
+                for (const key in errors) {
+                    toast.error(`${key} error`, {
+                        description: errors[key],
+                        closeButton: true,
+                        className: 'capitalize',
+                    });
+                }
+            },
+            onFinish: () => {
+                reset()
+                setAnon(true)
+            },
+        });
+    };
+
     return (
         <WebLayout>
             <Head title="Whistleblower" />
@@ -81,7 +116,7 @@ export default function Page() {
                     </div>
 
                     {/* contact form */}
-                    <div className="bg-primary h-full rounded-xl">
+                    <form onSubmit={submit} className="bg-primary h-full rounded-xl">
                         <div className="flex flex-col items-center justify-between gap-4 p-[48px]">
                             <div className="text-left">
                                 <h3 className="mb-0 text-[30px] font-semibold text-white">Online Form</h3>
@@ -98,16 +133,25 @@ export default function Page() {
                                         <Label className="text-[18px] text-white">Name</Label>
                                         <Input
                                             type="text"
+                                            required
                                             placeholder="Your Name"
                                             className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                            value={data.name}
+                                            onChange={(e) => setData('name', e.target.value)}
+                                            disabled={processing}
                                         />
+
                                     </div>
                                     <div>
                                         <Label className="text-[18px] text-white">Email</Label>
                                         <Input
                                             type="email"
+                                            required
                                             placeholder="Your Email"
                                             className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                            value={data.email}
+                                            onChange={(e) => setData('email', e.target.value)}
+                                            disabled={processing}
                                         />
                                     </div>
                                 </div>
@@ -117,6 +161,10 @@ export default function Page() {
                                 <Textarea
                                     placeholder="What happened?"
                                     className="border-primary/10 h-[100px] bg-white shadow-none dark:bg-gray-800"
+                                    required
+                                    value={data.what_happened}
+                                    onChange={(e) => setData('what_happened', e.target.value)}
+                                    disabled={processing}
                                 />
                             </div>
                             <div className="w-full">
@@ -125,6 +173,10 @@ export default function Page() {
                                     type="text"
                                     placeholder="Where did it happen?"
                                     className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                    required
+                                    value={data.where_it_happened}
+                                    onChange={(e) => setData('where_it_happened', e.target.value)}
+                                    disabled={processing}
                                 />
                             </div>
                             <div className="w-full">
@@ -133,6 +185,10 @@ export default function Page() {
                                     type="text"
                                     placeholder="Who is involved?"
                                     className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                    required
+                                    value={data.who_was_involved}
+                                    onChange={(e) => setData('who_was_involved', e.target.value)}
+                                    disabled={processing}
                                 />
                             </div>
 
@@ -140,12 +196,22 @@ export default function Page() {
                                 <Label className="text-[20px] text-white">Upload Evidence (if any)</Label>
                                 <Label className="hover:text-primary relative inline-flex h-[140px] w-full cursor-pointer items-center justify-center rounded-md bg-white text-[#1E1E1E] shadow-md transition-colors duration-200">
                                     <UploadCloud className="font-medium" />
-                                    <input type="file" className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+                                    {
+                                        data.evidence_file?data.evidence_file?.fileName:""
+                                    }
+                                    <input
+                                        type="file"
+                                        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                                        onChange={(e) => setData('evidence_file', e.target.files[0])}
+                                        disabled={processing}
+                                    />
                                 </Label>
                             </div>
-                            <Button className="text-primary mt-[64px] h-[59px] w-[127px] bg-white hover:bg-white/95">Send</Button>
+                            <Button type='submit' className="text-primary mt-[64px] h-[59px] w-[127px] bg-white hover:bg-white/95">
+                            {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                            Send</Button>
                         </div>
-                    </div>
+                    </form>
                 </div>
             </section>
 

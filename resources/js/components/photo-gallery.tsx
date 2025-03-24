@@ -4,20 +4,7 @@ import { CarouselItem } from './ui/carousel';
 import { Dialog, DialogContent, DialogTrigger } from './ui/dialog';
 import SliderContent from './ui/slider-content';
 
-export default function PhotoGallery() {
-    const gallery = [
-        { url: '/images/news.jpg', caption: 'Image 1' },
-        { url: '/images/image1.png', caption: 'Image 2' },
-        { url: '/images/image1.png', caption: 'Image 3' },
-        { url: '/images/news.jpg', caption: 'Image 4' },
-        { url: '/images/image1.png', caption: 'Image 5' },
-        { url: '/images/news.jpg', caption: 'Image 6' },
-        { url: '/images/image1.png', caption: 'Image 7' },
-        { url: '/images/news.jpg', caption: 'Image 8' },
-        { url: '/images/image1.png', caption: 'Image 9' },
-        { url: '/images/image1.png', caption: 'Image 10' },
-    ];
-
+export default function PhotoGallery({gallery=[]}) {
     // Split images into groups of 5
     const slides = [];
     for (let i = 0; i < gallery.length; i += 5) {
@@ -41,7 +28,7 @@ export default function PhotoGallery() {
                                         <img
                                             src={image.url}
                                             alt={image.caption}
-                                            className={`h-full w-full rounded-lg object-cover transition-transform hover:grayscale ${
+                                            className={`h-full w-full rounded-lg object-cover bg-gray-100 transition-transform hover:grayscale ${
                                                 index === 0 ? 'lg:h-[540px]' : 'lg:h-[240px]'
                                             }`}
                                         />

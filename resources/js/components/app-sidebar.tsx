@@ -4,44 +4,54 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, Rss, Speech } from 'lucide-react';
+import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, Rss, Speech, UserSquareIcon } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
-        url: '/admin',
+        url: '/panel',
         icon: LayoutGrid,
     },
     {
-        title: 'News & Blogs',
-        url: '/admin/news-blog',
+        title: 'News & Events',
+        url: '/panel/news-and-events',
         icon: Rss,
     },
     {
         title: 'About Us', // Team, Video link, FaQs, Testimonials
-        url: '/admin/about',
+        url: '/panel/about',
         icon: BookOpenText,
     },
     {
         title: 'Reports', // years, files to download, stats
-        url: '/admin/reports',
+        url: '/panel/reports',
         icon: FileText,
     },
     {
-        title: 'Training Materials', // years, files to download, stats
-        url: '/admin/training-materials',
+        title: 'Training Manuals',
+        url: '/panel/training-manuals',
         icon: FileStack,
     },
     {
         title: 'Gallery', // videos, images
-        url: '/admin/gallery',
+        url: '/panel/gallery',
         icon: Images,
     },
     {
-        title: 'Contact & Whistleblower', // videos, images
-        url: '/admin/contact',
+        title: 'Contact Us',
+        url: '/panel/contact',
         icon: Speech,
+    },
+    {
+        title: 'Whistle Blowing',
+        url: '/panel/whistleblowing',
+        icon: Speech,
+    },
+    {
+        title: 'Contacts',
+        url: '/panel/newsletter',
+        icon: UserSquareIcon,
     },
 ];
 
@@ -60,7 +70,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link href="/dashboard" prefetch>
+                            <Link href="/panel" prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>

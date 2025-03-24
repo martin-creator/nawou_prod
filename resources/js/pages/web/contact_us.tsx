@@ -4,8 +4,10 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head, Link } from '@inertiajs/react';
-import { ArrowRight } from 'lucide-react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowRight, LoaderCircle } from 'lucide-react';
+import { FormEventHandler } from 'react';
+import { toast } from 'sonner';
 
 export default function contact_us() {
     const quickLinks = [
@@ -38,6 +40,35 @@ export default function contact_us() {
             linkText: 'See criteria',
         },
     ];
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: '',
+        email: '',
+        message: '',
+    });
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('contact'), {
+            onSuccess: () =>
+                toast.success(`Message Sent`, {
+                    description: 'Thank you for taking the time to contact us. Your message has been received.',
+                    closeButton: true,
+                }),
+            onError: (errors) => {
+                for (const key in errors) {
+                    toast.error(`${key} error`, {
+                        description: errors[key],
+                        closeButton: true,
+                        className: 'capitalize',
+                    });
+                }
+            },
+            onFinish: () => {
+                reset();
+            },
+        });
+    };
 
     return (
         <WebLayout>
@@ -131,16 +162,43 @@ export default function contact_us() {
 
                     {/* contact form */}
                     <div className="bg-primary h-full rounded-xl">
-                        <div className="flex flex-col items-center justify-between gap-4 p-[48px]">
+                        <form onSubmit={submit} className="flex flex-col items-center justify-between gap-4 p-[48px]">
                             <div className="text-center">
                                 <h3 className="mb-0 text-[30px] font-semibold text-white">Send us a message</h3>
                                 <p className="mb-3 text-white">Message us and let’s create impact together.</p>
                             </div>
-                            <Input type="text" placeholder="Your Name" className="border-primary/10 bg-white shadow-none dark:bg-gray-800" />
-                            <Input type="email" placeholder="Your Email" className="border-primary/10 bg-white shadow-none dark:bg-gray-800" />
-                            <Textarea placeholder="Message" className="border-primary/10 h-[100px] bg-white shadow-none dark:bg-gray-800" />
-                            <Button className="text-primary h-[42px] bg-white hover:bg-white/95">Send</Button>
-                        </div>
+                            <Input
+                                type="text"
+                                placeholder="Your Name"
+                                className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                required
+                                autoComplete='name'
+                                value={data.name}
+                                onChange={(e) => setData('name', e.target.value)}
+                                disabled={processing}
+                            />
+                            <Input
+                                type="email"
+                                placeholder="Your Email"
+                                className="border-primary/10 bg-white shadow-none dark:bg-gray-800"
+                                required
+                                autoComplete='email'
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                                disabled={processing}
+                            />
+                            <Textarea
+                                placeholder="Message"
+                                className="border-primary/10 h-[100px] bg-white shadow-none dark:bg-gray-800"
+                                required
+                                value={data.message}
+                                onChange={(e) => setData('message', e.target.value)}
+                                disabled={processing}
+                            />
+                            <Button type='submit' className="text-primary h-[42px] bg-white hover:bg-white/95" disabled={processing}>
+                                {processing && <LoaderCircle className="h-4 w-4 animate-spin" />} Send
+                            </Button>
+                        </form>
                     </div>
                 </div>
 
@@ -160,7 +218,7 @@ export default function contact_us() {
                     </p>
                     <div>
                         <Link href={route('whistleblower')} prefetch>
-                            <Button variant={'link'} className='m-0 p-0'>
+                            <Button variant={'link'} className="m-0 p-0">
                                 Report a Concern <ArrowRight />
                             </Button>
                         </Link>

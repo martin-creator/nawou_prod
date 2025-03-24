@@ -4,7 +4,7 @@ import { Button } from '../ui/button';
 type Item = {
     title: string;
     image: string;
-    content: string;
+    description: string;
     date: any;
     event_date?: string;
     type: 'news' | 'events';
@@ -25,7 +25,7 @@ function createSlug(sentence: string) {
         .trim();
 }
 
-const BlogEventListItem = ({ item, className = 'max-h-[200px]', descriptionClass = 'line-clamp-2' }: ItemProps) => {
+const BlogEventListItem = ({ item, className = 'max-h-[200px] min-h-[200px] h-full', descriptionClass = 'line-clamp-2' }: ItemProps) => {
     const slug = createSlug(item?.title);
 
     return (
@@ -34,14 +34,14 @@ const BlogEventListItem = ({ item, className = 'max-h-[200px]', descriptionClass
                 className={`hover:border-secondary/10 border-secondary/5 flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-white`}
             >
                 <div className="relative">
-                    <img src={item.image} alt={item.title} className={`w-full object-cover ${className}`} />
+                    <img src={item.image} alt={item.title} className={`w-full bg-gray-100 object-cover ${className}`} />
                     <span className="bg-primary absolute top-3 right-3 rounded-full px-[16px] py-[10px] text-sm text-white uppercase">
                         {item.type}
                     </span>
                     <div className="p-[20px]">
                         <p className="text-sm text-[#585858]">{item.date?.toDateString()}</p>
                         <h2 className="text-secondary text-md mt-[8px] line-clamp-1 lg:text-xl">{item.title}</h2>
-                        <p className={`mt-[8px] text-[#585858] ${descriptionClass}`}>{item.content}</p>
+                        <p className={`mt-[8px] text-[#585858] ${descriptionClass}`}>{item.description}</p>
                     </div>
                 </div>
 

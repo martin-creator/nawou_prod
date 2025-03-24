@@ -1,8 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Link, usePage } from '@inertiajs/react';
-import AppLogoIcon from '../app-logo-icon';
 import { cn } from '@/lib/utils';
+import { Link, useForm, usePage } from '@inertiajs/react';
+import { LoaderCircle } from 'lucide-react';
+import { FormEventHandler } from 'react';
+import { toast } from 'sonner';
+import AppLogoIcon from '../app-logo-icon';
+import InputError from '../input-error';
 
 export default function WebFooter() {
     const page = usePage();
@@ -32,6 +36,33 @@ export default function WebFooter() {
             route: '/contact-us/whistleblower',
         },
     ];
+
+    const { data, setData, post, processing, errors, reset } = useForm({
+        email: '',
+        name: '',
+    });
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('newsletters'), {
+            onSuccess: () =>
+                toast.success(`Added to newsletter`, {
+                    description: 'Hi, thank you for subscribing to our newsletter.',
+                    closeButton: true,
+                }),
+            onError: (errors) => {
+                for (const key in errors) {
+                    toast.error(`${key} error`, {
+                        description: errors[key],
+                        closeButton: true,
+                        className: 'capitalize',
+                    });
+                }
+            },
+            onFinish: () => reset('email', 'name'),
+        });
+    };
+
     return (
         <footer className="bg-primary/5 border-primary/10 border-t pt-[60px] pb-[20px] text-gray-700 lg:pt-[30px] dark:bg-gray-900 dark:text-gray-300">
             <div className="mx-auto px-4 md:max-w-7xl">
@@ -90,7 +121,10 @@ export default function WebFooter() {
                         <ul className="space-y-2">
                             {footerRoutes.map((item, ind) => (
                                 <li key={ind}>
-                                    <Link href={item.route} className={cn("hover:text-primary hover:underline text-[18px]",page.url === item.route&&'text-primary')}>
+                                    <Link
+                                        href={item.route}
+                                        className={cn('hover:text-primary text-[18px] hover:underline', page.url === item.route && 'text-primary')}
+                                    >
                                         {item.title}
                                     </Link>
                                 </li>
@@ -102,15 +136,33 @@ export default function WebFooter() {
                     <div className="pt-8 lg:pt-0">
                         <h3 className="mb-0 text-lg font-semibold">Subscribe to our Newsletter</h3>
                         <p className="mb-3 text-xs">To get updates delivered straight to your inbox</p>
-                        <div className="space-y-3">
-                            <Input type="text" placeholder="Your Name" className="border-primary/10 h-[50px] bg-white shadow-none dark:bg-gray-800" />
+                        <form className="space-y-3" onSubmit={submit}>
+                            <Input
+                                type="text"
+                                required
+                                placeholder="Your Name"
+                                className="border-primary/10 h-[42px] bg-white shadow-none dark:bg-gray-800"
+                                value={data.name}
+                                onChange={(e) => setData('name', e.target.value)}
+                                autoComplete="name"
+                                disabled={processing}
+                            />
+                            <InputError message={errors.name} className="mt-[-10px]" />
                             <Input
                                 type="email"
+                                required
                                 placeholder="Your Email"
-                                className="border-primary/10 h-[50px] bg-white shadow-none dark:bg-gray-800"
+                                className="border-primary/10 h-[42px] bg-white shadow-none dark:bg-gray-800"
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                                autoComplete="email"
                             />
-                            <Button className="bg-primary hover:bg-primary/90 h-[42px] w-full">Subscribe Now</Button>
-                        </div>
+                            <InputError message={errors.email} className="mt-[-10px]" />
+                            <Button type="submit" disabled={processing} className="bg-primary hover:bg-primary/90 h-[42px] w-full">
+                                {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                                Subscribe Now
+                            </Button>
+                        </form>
                     </div>
                 </div>
 

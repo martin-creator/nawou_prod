@@ -2,8 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AnnualReport;
+use App\Models\BlogOrNews;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -37,11 +40,15 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
+        $reports = Inertia::defer(fn () => AnnualReport::orderBy('year','desc')->get());
+        $news_and_events = Inertia::defer(fn () => BlogOrNews::latest()->get());
 
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
+            'reports'=> $reports,
+            'news_and_events'=> $news_and_events,
             'auth' => [
                 'user' => $request->user(),
             ],

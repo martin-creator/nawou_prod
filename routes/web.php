@@ -17,6 +17,7 @@ Route::controller(WebController::class)->group(function(){
     Route::get('/news-and-events','news_and_events')->name('news_and_events');
     Route::get('/news-and-events/{type}/{slug}','news_or_events_details')->name('news_or_events_details');
     Route::get('/resources','resources')->name('resources');
+    Route::post('/resources/download/{resource}','resource_download')->name('resource.download');
     Route::get('/resources/annual-report','annual_report')->name('annual_report');
     Route::get('/contact-us','contact_us')->name('contact_us');
     Route::get('/contact-us/partner','partner')->name('partner');
@@ -30,9 +31,25 @@ Route::controller(WebController::class)->group(function(){
 
 
 // Admin routes
-Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
+Route::prefix('panel')->middleware(['auth', 'verified'])->group(function () {
     Route::controller(ContentController::class)->group(function(){
         Route::get('/', 'dashboard')->name('dashboard');
+
+        // newsletters
+        Route::match(['get', 'post'], '/newsletter', 'newsletters')->name('newsletters');
+        // whistlblower
+        Route::match(['get', 'post'], '/whistleblowing', 'whistleblower')->name('whistleblowers');
+        // contact
+        Route::match(['get', 'post'], '/contact', 'contact')->name('contact');
+        // gallery (photos and videos)
+        Route::match(['get', 'post','delete'], '/gallery', 'gallery')->name('gallery');
+        // training manuals
+        Route::match(['get', 'post','delete'], '/training-manuals', 'training_manuals')->name('training_manuals');
+        // reports
+        Route::match(['get', 'post','delete'], '/reports', 'reports')->name('reports');
+        // news-and-events
+        Route::match(['get', 'post','delete'], '/news-and-events', 'news_and_events')->name('news_and_events');
+
     });
 });
 

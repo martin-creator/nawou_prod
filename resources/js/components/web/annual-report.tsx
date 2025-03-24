@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import React from 'react';
 import { Button } from '../ui/button';
 import YearSelect from '../year-select';
@@ -16,8 +16,7 @@ export default function AnnualReport({
     subtitle = 'What We Achieved',
     image = true,
 }: AnnualReportProps) {
-    const [selectedYear, setSelectedYear] = React.useState(new Date().getFullYear());
-
+    const [selectedYear, setSelectedYear] = React.useState(null);
     return (
         <section className={`${className} flex w-full items-center justify-between overflow-hidden py-10 lg:max-h-[714px] lg:py-15`}>
             <div className="w-full items-center justify-center px-5 lg:max-w-7xl lg:px-20">
@@ -37,7 +36,7 @@ export default function AnnualReport({
                         <p className="text-secondary mt-4">See how we've transformed lives this past year.</p>
 
                         <div className="mt-6 flex flex-col justify-center gap-4 lg:flex-row">
-                            <Link className="w-full" href={route('annual_report')}>
+                            <Link className="w-full" as="button" href={route('annual_report')} data={{report:selectedYear?.id}} prefetch>
                                 <Button
                                     variant="outline"
                                     className="hover:bg-primary/2 border-primary hover:text-primary text-primary h-[42px] w-full rounded-lg bg-white px-10 py-2 lg:h-[46px]"
@@ -45,7 +44,9 @@ export default function AnnualReport({
                                     View Full Report
                                 </Button>
                             </Link>
+                            <a href={selectedYear?.report_file} download={`${selectedYear?.year} Annual Report`} target="_blank" rel="noopener noreferrer">
                             <Button className="h-[42px] rounded-lg px-10 py-2 lg:h-[46px]">Download Report</Button>
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -33,11 +33,11 @@ export default function OurProducts() {
                         <ProductListItem product={product} key={index} />
                     ))}
                 </div>
-                <div className="w-full text-center">
+                {/* <div className="w-full text-center">
                     <Button className="bg-primary hover:bg-primary/90 text-md mt-10 h-[42px] w-full cursor-pointer rounded-lg px-10 py-2 text-white lg:w-[152px]">
                         Go To Shop
                     </Button>
-                </div>
+                </div> */}
             </div>
         </section>
     );
