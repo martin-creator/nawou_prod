@@ -5,17 +5,26 @@ import { Head, usePage } from '@inertiajs/react';
 const PostDetails = () => {
     const { post, related } = usePage().props;
 
-    console.log('event', post);
+
 
     return (
         <WebLayout>
             <Head title={post?.title}>
-                <meta name="description" content={post?.description.substring(0, 160)} />
+                <meta name="description" content={post?.description?.substring(0, 160) || 'Default description'} />
                 <meta name="keywords" content="NAWOU, women artisans, Uganda, crafts, social enterprise" />
-                <meta property="og:title" content={post.title} />
-                <meta property="og:description" content={post?.description.substring(0, 160)} />
-                <meta property="og:image" content={post.image} />
+
+                {/* Open Graph (Facebook, LinkedIn) */}
+                <meta property="og:title" content={post?.title || 'Default Title'} />
+                <meta property="og:description" content={post?.description?.substring(0, 160) || 'Default description'} />
+                <meta property="og:image" content={post?.image || '/default-image.jpg'} />
                 <meta property="og:type" content="article" />
+                <meta property="og:url" content={route('news_or_events_details',{type:post?.type,slug:post?.slug})} />
+
+                {/* Twitter Cards */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content={post?.title || 'Default Title'} />
+                <meta name="twitter:description" content={post?.description?.substring(0, 160) || 'Default description'} />
+                <meta name="twitter:image" content={post?.image || '/default-image.jpg'} />
             </Head>
 
             <section className="flex w-full flex-col items-center gap-2 px-[10px] py-5 lg:px-[104px] lg:py-10">
@@ -37,7 +46,7 @@ const PostDetails = () => {
                             <h3 className="text-secondary text-[24px]">Share</h3>
                             <div className="flex space-x-4">
                                 <a
-                                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}
+                                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="hover:text-primary text-gray-600"
@@ -46,7 +55,7 @@ const PostDetails = () => {
                                 </a>
 
                                 <a
-                                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}`}
+                                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="hover:text-primary text-gray-600"
@@ -55,7 +64,7 @@ const PostDetails = () => {
                                 </a>
 
                                 <a
-                                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}`}
+                                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="hover:text-primary text-gray-600"
