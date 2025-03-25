@@ -8,7 +8,7 @@ import SettingsLayout from "@/layouts/settings/layout";
 const breadcrumbs = [
     {
         title: "Maintenance Mode",
-        href: "/settings/maintenance",
+        href: "/panel/settings/maintenance",
     },
 ];
 
