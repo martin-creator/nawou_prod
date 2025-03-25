@@ -14,15 +14,14 @@ type TeamMember = {
 
 export const TeamMember = ({ member }: TeamMember) => {
     return (
-        <Card className="border-primary border-sm w-full border-1 border-[#0D1F540D] shadow-xl shadow-[#0D1F540D] cursor-pointer">
-            <CardContent className="flex flex-col items-center space-y-4 px-6 py-0">
-                <img src={member.avatar} className="w-[196px] rounded-full object-cover" />
-                <div className="flex flex-col items-center space-x-3 text-center">
+        <Card className="border-none bg-transparent w-full shadow-none cursor-pointer h-full">
+            <CardContent className="flex flex-col lg:flex-row gap-10 items-center p-0 h-full">
+                <img src={member.avatar} className="w-full lg:w-[196px] h-[300px] lg:h-full object-cover bg-white rounded-xl object-top" />
+                <div className="flex flex-col">
                     <h3 className="text-secondary text-[24px] font-semibold">{member.name}</h3>
                     <p className="text-primary text-[20px] font-semibold">{member.title}</p>
-                    {member.description && member.isTopAdmin && (
-                        <p className="mt-[19px] text-left text-[19px] font-medium text-[#585858]">{member.description}</p>
-                    )}
+                    <div className='border my-3' />
+                    <p className="text-left text-[14px] font-medium text-[#585858]">{member.description}</p>
                 </div>
             </CardContent>
         </Card>

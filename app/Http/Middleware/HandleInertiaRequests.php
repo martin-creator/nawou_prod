@@ -4,6 +4,10 @@ namespace App\Http\Middleware;
 
 use App\Models\AnnualReport;
 use App\Models\BlogOrNews;
+use App\Models\FAQ;
+use App\Models\StoryVideo;
+use App\Models\Team;
+use App\Models\Testimonial;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -39,9 +43,15 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        // make them available all the time
+
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
         $reports = Inertia::defer(fn () => AnnualReport::orderBy('year','desc')->get());
         $news_and_events = Inertia::defer(fn () => BlogOrNews::latest()->get());
+        $testimonials = Testimonial::latest()->get();
+        $teams = Team::latest()->get()->groupBy('type');
+        $faqs = FAQ::latest()->get();
+        $story_video = StoryVideo::latest()->first();
 
         return [
             ...parent::share($request),
@@ -49,6 +59,10 @@ class HandleInertiaRequests extends Middleware
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'reports'=> $reports,
             'news_and_events'=> $news_and_events,
+            'testimonials'=> $testimonials,
+            'teams'=> $teams,
+            'faqs'=> $faqs,
+            'story_video'=> $story_video,
             'auth' => [
                 'user' => $request->user(),
             ],

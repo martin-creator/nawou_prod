@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 type FAQsProps = {
@@ -6,20 +7,7 @@ type FAQsProps = {
     subtitle?: string;
 };
 export default function FAQs({ className = 'bg-white', title = 'Frequently Asked Questions', subtitle = '' }: FAQsProps) {
-    const faqData = [
-        {
-            question: 'Where does my money go?',
-            answer: 'Your donation directly supports women through skills training, financial literacy programs, small business support, and community-driven initiatives. We ensure transparency by allocating funds effectively to maximize impact.',
-        },
-        {
-            question: 'Where does my money go?',
-            answer: "The Village app is a platform for global health professionals to connect, collaborate, and share resources. It's designed to support health innovators and advocates by fostering a network that enables impactful conversations and projects.",
-        },
-        {
-            question: 'Where does my money go?',
-            answer: "The Village app is a platform for global health professionals to connect, collaborate, and share resources. It's designed",
-        },
-    ];
+    const {faqs:faqData} = usePage().props;
     return (
         <section className={`${className} flex w-full items-center justify-between overflow-hidden py-5 lg:py-15`}>
             <div className="w-full items-center justify-center px-5 lg:max-w-7xl lg:px-20">
@@ -32,10 +20,10 @@ export default function FAQs({ className = 'bg-white', title = 'Frequently Asked
 
                     <div className="flex flex-col lg:px-[30px]">
                         <Accordion type="single" collapsible className="w-full" defaultValue={'item-0'}>
-                            {faqData.map((item, index) => (
+                            {faqData?.map((item, index) => (
                                 <AccordionItem value={`item-${index}`}  key={index}>
-                                    <AccordionTrigger className="text-[#191919] mt-0 flex items-center gap-1 text-[20px] font-semibold cursor-pointer">{item.question}</AccordionTrigger>
-                                    <AccordionContent className="text-[#575757] mt-0 flex items-center gap-1 text-[18px]">{item.answer}</AccordionContent>
+                                    <AccordionTrigger className="text-[#191919] whitespace-pre-line mt-0 flex items-center gap-1 text-[20px] font-semibold cursor-pointer">{item.question}</AccordionTrigger>
+                                    <AccordionContent className="text-[#575757] whitespace-pre-line mt-0 flex items-center gap-1 text-[18px]">{item.answer}</AccordionContent>
                                 </AccordionItem>
                             ))}
                         </Accordion>

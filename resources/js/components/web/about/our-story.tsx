@@ -1,6 +1,9 @@
 import { Card, CardContent } from '@/components/ui/card';
+import { usePage } from '@inertiajs/react';
 
 export const OurStory = () => {
+    const { story_video } = usePage().props;
+
     const content = [
         {
             title: 'Mission',
@@ -37,8 +40,15 @@ export const OurStory = () => {
             <div className="mx-auto w-full">
                 <h2 className="mt-4 text-[28px] font-semibold text-[#585858]">Watch Our Story</h2>
 
-                <div className="mt-5 w-full cursor-pointer">
-                    <img src="/images/ytube.png" className="max-h-[540px] w-full rounded-xl object-cover hover:opacity-90" alt="" />
+                <div className="mt-5 w-full cursor-pointer bg-gray-100">
+                    {story_video ? (
+                        <video controls muted className="max-h-[540px] w-full rounded-lg">
+                            <source src={story_video?.video} />
+                            Your browser does not support the video tag.
+                        </video>
+                    ) : (
+                        <img src="/images/ytube.png" className="max-h-[540px] w-full rounded-xl object-cover hover:opacity-90" alt="" />
+                    )}
                 </div>
             </div>
 

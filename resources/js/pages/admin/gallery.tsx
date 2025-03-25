@@ -1,5 +1,6 @@
 import { GalleryItem } from '@/components/gallery-item';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -9,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Deferred, Head, Link, useForm, usePage } from '@inertiajs/react';
-import { ExternalLink, LoaderCircle, Trash } from 'lucide-react';
+import { LoaderCircle, Plus } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -37,7 +38,7 @@ export default function Gallery() {
     const [modalOpen, setModalOpen] = useState(false);
 
     const submit: FormEventHandler = (e) => {
-        e.preventDefault();        
+        e.preventDefault();
         post(route('gallery'), {
             onSuccess: () => {
                 toast.success('Gallery updated!', {
@@ -62,32 +63,41 @@ export default function Gallery() {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Gallery" />
-            <Button onClick={() => setModalOpen(true)}>Add Image/Video</Button>
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
                 <Deferred data={'galleries'} fallback={'Loading...'}>
                     <>
-                        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                            {galleries?.data.map((item) => (
-                                <GalleryItem item={item} key={item.id} />
-                            ))}
-                        </div>
-                        {/* Pagination */}
-                        <Pagination>
-                            <PaginationContent>
-                                {galleries?.links.map((link, index) => (
-                                    <PaginationItem key={index}>
-                                        <Link href={link.url} method="get" as="button" only={['galleries']} preserveScroll prefetch>
-                                            <PaginationLink
-                                                href={link.url}
-                                                size={'sm'}
-                                                isActive={link.active}
-                                                dangerouslySetInnerHTML={{ __html: link.label }}
-                                            />
-                                        </Link>
-                                    </PaginationItem>
-                                ))}
-                            </PaginationContent>
-                        </Pagination>
+                        <Card className="rounded-md shadow-none">
+                            <CardHeader className="flex border-b pb-5">
+                                <CardTitle className="flex justify-between items-center">
+                                    <h4 className="text-xl">Gallery</h4>
+                                    <Button onClick={() => setModalOpen(true)} variant={'outline'} size={'sm'}><Plus /> Add to gallery</Button>
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                                    {galleries?.data.map((item) => <GalleryItem item={item} key={item.id} />)}
+                                </div>
+                            </CardContent>
+                            <CardFooter className="border-t pt-5">
+                                {/* Pagination */}
+                                <Pagination>
+                                    <PaginationContent>
+                                        {galleries?.links.map((link, index) => (
+                                            <PaginationItem key={index}>
+                                                <Link href={link.url} method="get" as="button" only={['galleries']} preserveScroll prefetch>
+                                                    <PaginationLink
+                                                        href={link.url}
+                                                        size={'sm'}
+                                                        isActive={link.active}
+                                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                                    />
+                                                </Link>
+                                            </PaginationItem>
+                                        ))}
+                                    </PaginationContent>
+                                </Pagination>
+                            </CardFooter>
+                        </Card>
                     </>
                 </Deferred>
             </div>

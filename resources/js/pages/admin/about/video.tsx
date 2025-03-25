@@ -1,0 +1,194 @@
+import EmptyState from '@/components/empty-state';
+import { ProgressiveBlur } from '@/components/motion-primitives/progressive-blur';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import AboutUsLayout from '@/layouts/about/layout';
+import AppLayout from '@/layouts/app-layout';
+import { type BreadcrumbItem } from '@/types';
+import { Deferred, Head, Link, useForm, usePage } from '@inertiajs/react';
+import { Edit, LoaderCircle, PlusCircle, Trash } from 'lucide-react';
+import { motion } from 'motion/react';
+import { FormEventHandler, useState } from 'react';
+import { toast } from 'sonner';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Dashboard', href: '/panel' },
+    { title: 'Story Video', href: '/panel/about/story-video' },
+];
+
+export default function FAQs() {
+    const { video } = usePage().props;
+
+    const {
+        data,
+        setData,
+        post,
+        processing,
+        reset,
+        delete: deleteMe,
+    } = useForm({
+        video: null,
+    });
+
+    const [modalOpen, setModalOpen] = useState(false);
+    const [isHover, setIsHover] = useState(false);
+    const [confirm, setConfirm] = useState(false);
+    const [toDelete, setToDelete] = useState(null);
+    const [editing, setEditing] = useState(null);
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        if (editing) {
+            post(route('story_video.update', { id: editing }), {
+                onSuccess: () => {
+                    toast.success(`Story video updated successfully!`);
+                    setModalOpen(false);
+                    reset();
+                },
+                onError: (errors) => {
+                    for (const key in errors) {
+                        toast.error(`${key} error`, { description: errors[key], closeButton: true, className: 'capitalize' });
+                    }
+                },
+                onFinish: () => {
+                    setToDelete(null);
+                    setEditing(null);
+                },
+            });
+        } else {
+            post(route('story_video'), {
+                onSuccess: () => {
+                    toast.success(`Story video added successfully!`);
+                    setModalOpen(false);
+                    reset();
+                },
+                onError: (errors) => {
+                    for (const key in errors) {
+                        toast.error(`${key} error`, { description: errors[key], closeButton: true, className: 'capitalize' });
+                    }
+                },
+            });
+        }
+    };
+
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Story Video" />
+            <AboutUsLayout>
+                <div className="flex flex-col gap-4 p-4">
+                    <Deferred data="video" fallback="Loading...">
+                        {video ? (
+                            <Card
+                                key={video?.id}
+                                className="relative overflow-hidden p-0"
+                                onMouseEnter={() => setIsHover(true)}
+                                onMouseLeave={() => setIsHover(false)}
+                            >
+                                <CardContent className="p-0">
+                                    <video controls className="h-[450px] w-full">
+                                        <source src={video?.video} type="video/mp4" />
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    <ProgressiveBlur
+                                        className="pointer-events-none absolute bottom-0 left-0 h-[5%] w-full"
+                                        blurIntensity={0.5}
+                                        animate={isHover ? 'visible' : 'hidden'}
+                                        variants={{
+                                            hidden: { opacity: 0 },
+                                            visible: { opacity: 1 },
+                                        }}
+                                        transition={{ duration: 0.2, ease: 'easeOut' }}
+                                    />
+                                    <motion.div
+                                        className="absolute bottom-0 left-0 flex w-full justify-between bg-white p-0"
+                                        animate={isHover ? 'visible' : 'hidden'}
+                                        variants={{
+                                            hidden: { opacity: 0 },
+                                            visible: { opacity: 1 },
+                                        }}
+                                        transition={{ duration: 0.2, ease: 'easeOut' }}
+                                    >
+                                        <Link
+                                            as="button"
+                                            onSuccess={() => {
+                                                toast.success('Item trashed!', {
+                                                    description: `Your ${video?.type} has been deleted from the gallery.`,
+                                                    closeButton: true,
+                                                });
+                                            }}
+                                            method="delete"
+                                            href={route('story_video')}
+                                            data={{ id: video?.id }}
+                                        >
+                                            <Button variant={'link'} className="m-0 p-0" size={'sm'}>
+                                                <Trash />
+                                            </Button>
+                                        </Link>
+                                        <Button
+                                            variant={'link'}
+                                            onClick={() => {
+                                                setEditing(video);
+                                                setModalOpen(true);
+                                            }}
+                                            className="m-0 p-0"
+                                            size={'sm'}
+                                        >
+                                            <Edit />
+                                        </Button>
+                                    </motion.div>
+                                </CardContent>
+                            </Card>
+                        ) : (
+                            <EmptyState
+                                actions={
+                                    <Button variant="outline" onClick={() => setModalOpen(true)}>
+                                        <PlusCircle /> Add New
+                                    </Button>
+                                }
+                            />
+                        )}
+                    </Deferred>
+                </div>
+
+                {/* Modal for Adding News/Event */}
+                <Dialog
+                    open={modalOpen}
+                    onOpenChange={(state) => {
+                        setModalOpen(state);
+                        // reset form inputs here
+                        if (state == false) {
+                            reset();
+                            setEditing(null);
+                        }
+                    }}
+                >
+                    <DialogContent>
+                        <DialogTitle>{editing ? 'Editing' : 'Add'} Story Video</DialogTitle>
+                        <form onSubmit={submit} className="space-y-4">
+                            <div>
+                                <Label>Story Video</Label>
+                                <Input
+                                    type="file"
+                                    accept="video/*"
+                                    disabled={processing}
+                                    onChange={(e) => setData('video', e.target.files[0])}
+                                    required
+                                />
+                            </div>
+
+                            <DialogFooter>
+                                <Button type="submit" disabled={processing}>
+                                    {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                                    Submit
+                                </Button>
+                            </DialogFooter>
+                        </form>
+                    </DialogContent>
+                </Dialog>
+            </AboutUsLayout>
+        </AppLayout>
+    );
+}

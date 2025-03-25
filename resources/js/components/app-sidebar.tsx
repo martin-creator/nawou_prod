@@ -20,7 +20,7 @@ const mainNavItems: NavItem[] = [
     },
     {
         title: 'About Us', // Team, Video link, FaQs, Testimonials
-        url: '/panel/about',
+        url: '/panel/about/teams',
         icon: BookOpenText,
     },
     {
@@ -49,7 +49,7 @@ const mainNavItems: NavItem[] = [
         icon: Speech,
     },
     {
-        title: 'Contacts',
+        title: 'Newsletter Contacts',
         url: '/panel/newsletter',
         icon: UserSquareIcon,
     },

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\Web\WebController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,28 +36,44 @@ Route::prefix('panel')->group(function () {
 
     Route::controller(ContentController::class)->group(function () {
         // newsletters
-        Route::match(['get', 'post'], '/newsletter', 'newsletters')->name('newsletters');
+        Route::match(['get', 'post','delete'], '/newsletter', 'newsletters')->name('newsletters');
         // whistlblower
-        Route::match(['get', 'post'], '/whistleblowing', 'whistleblower')->name('whistleblowers');
+        Route::match(['get', 'post','delete'], '/whistleblowing', 'whistleblower')->name('whistleblowers');
         // contact
-        Route::match(['get', 'post'], '/contact', 'contact')->name('contact');
+        Route::match(['get', 'post','delete'], '/contact', 'contact')->name('contact');
 
     // need auth
     Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/', 'dashboard')->name('dashboard');
-
             // gallery (photos and videos)
-            Route::match(['get', 'post', 'delete'], '/gallery', 'gallery')->name('gallery');
+            Route::match(['get', 'post', 'delete', 'patch'], '/gallery', 'gallery')->name('gallery');
             // training manuals
-            Route::match(['get', 'post', 'delete'], '/training-manuals', 'training_manuals')->name('training_manuals');
+            Route::match(['get', 'post', 'delete', 'patch'], '/training-manuals', 'training_manuals')->name('training_manuals');
+            Route::post('/training-manuals/{id}', 'training_manuals_update')->name('training_manuals.update');
             // reports
-            Route::match(['get', 'post', 'delete'], '/reports', 'reports')->name('reports');
+            Route::match(['get', 'post', 'delete', 'patch'], '/reports', 'reports')->name('reports');
             // news-and-events
-            Route::match(['get', 'post', 'delete'], '/news-and-events', 'news_and_events')->name('news_and_events');
+            Route::match(['get', 'post', 'delete', 'patch'], '/news-and-events', 'news_and_events')->name('news_and_events');
+            Route::get('/about', 'about')->name('about');
+            // team
+            Route::match(['get', 'post', 'delete', 'patch'], '/about/teams', 'team')->name('teams');
+            // testimonies
+            Route::match(['get', 'post', 'delete', 'patch'], '/about/testimonies', 'testimonies')->name('testimonies');
+            // faqs
+            Route::match(['get', 'post', 'delete', 'patch'], '/about/faqs', 'faqs')->name('faqs');
+            // story-video
+            Route::match(['get', 'post', 'delete', 'patch'], '/about/story-video', 'story_video')->name('story_video');
+            Route::post('/about/story-video/{id}', 'story_video_update')->name('story_video.update');
 
         });
     });
+
+    // maintenance mode
+    Route::get('/settings/maintenance', [MaintenanceController::class, 'index'])->name('maintenance.index');
+    Route::post('/settings/maintenance/toggle/{value}', [MaintenanceController::class, 'toggle'])->name('maintenance.toggle');
+    require __DIR__ . '/settings.php';
 });
 
-require __DIR__ . '/settings.php';
 require __DIR__ . '/auth.php';
+
+

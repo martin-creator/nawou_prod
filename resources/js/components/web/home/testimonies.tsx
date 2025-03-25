@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 // Import Swiper styles
 import { useIsMobile } from '@/hooks/use-mobile';
+import { usePage } from '@inertiajs/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import { Pagination } from 'swiper/modules';
@@ -14,33 +15,12 @@ type TestinonyProps = {
 
 export default function Testimonies({ title = 'Testimonials', subtitle = 'What They Say', simple = false }: TestinonyProps) {
     const isMobile = useIsMobile();
-    const testimonies = [
-        {
-            message:
-                'Joining NAWOU taught me financial literacy and improved my business skills. Today, I run a thriving catering service and mentor other women in my community to follow their dreams.',
-            person_name: 'Amina K.',
-            person_title: 'Entrepreneur',
-            person_avatar: '/images/amina.jpg',
-        },
-        {
-            message:
-                'Our company partnered with NAWOU for a women’s leadership project, and the results were outstanding. We were inspired by their commitment to empowering women and creating meaningful change.',
-            person_name: 'Mark R.',
-            person_title: 'Corporate Partner',
-            person_avatar: '/images/mark.jpg',
-        },
-        {
-            message:
-                'We sourced event décor through NAWOU Handmade, and it was stunning! The stories behind the products made our event even more special.',
-            person_name: 'Sophia L.',
-            person_title: 'Event Organizer',
-            person_avatar: '/images/sophia.jpg',
-        },
-    ];
+    const { testimonials, story_video } = usePage().props;
+
     return (
         <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
             <div className="w-full px-5 lg:px-20">
-                <div className={simple?"py-0":"py-5"}>
+                <div className={simple ? 'py-0' : 'py-5'}>
                     {subtitle && (
                         <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
                     )}
@@ -55,7 +35,16 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                                 </blockquote>
                             </div>
                             <div className="col-span-12 lg:col-span-2 lg:px-10">
-                                <img src="/images/ytube.png" alt="" />
+                                <div className="col-span-12 lg:col-span-2 lg:px-10">
+                                    {story_video ? (
+                                        <video controls muted className="h-auto max-h-[450px] w-full rounded-lg">
+                                            <source src={story_video?.video}  />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    ) : (
+                                        <img src="/images/ytube.png" alt="Video Placeholder" />
+                                    )}
+                                </div>
                             </div>
                         </div>
                     </>
@@ -70,7 +59,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                         grabCursor={true}
                         modules={[Pagination]}
                     >
-                        {testimonies.map((item, index) => (
+                        {testimonials?.map((item, index) => (
                             <SwiperSlide key={index} className="min-h-[354px]">
                                 <TestimonialListLtem testimony={item} key={index} />
                             </SwiperSlide>
