@@ -54,7 +54,7 @@ Route::prefix('panel')->group(function () {
             Route::match(['get', 'post', 'delete', 'patch'], '/reports', 'reports')->name('reports');
             // news-and-events
             Route::match(['get', 'post', 'delete', 'patch'], '/news-and-events', 'news_and_events')->name('news_and_events');
-            Route::get('/about', 'about')->name('about');
+            // Route::get('/about', 'about')->name('about');
             // team
             Route::match(['get', 'post', 'delete', 'patch'], '/about/teams', 'team')->name('teams');
             // testimonies
