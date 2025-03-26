@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { Link } from '@inertiajs/react';
 
 export default function MissionSection() {
     return (
@@ -29,9 +30,11 @@ export default function MissionSection() {
                     We believe in a world where every woman and girl can realize her full potential and thrive. Together, we’re creating opportunities
                     for leadership, growth, and lasting change.
                 </p>
-                <Button className="bg-primary hover:bg-primary/90 text-md mt-6 h-[42px] w-full lg:w-[152px] cursor-pointer rounded-lg px-10 py-2 text-white">
+                <Link href={route('donate')} className='w-full'>
+                <Button className="bg-primary hover:bg-primary/90 text-md mt-6 h-[42px] w-full lg:w-[152px] cursor-pointer rounded-lg px-10 py-2 text-white w-full">
                     Donate Now
                 </Button>
+                </Link>
             </div>
 
             {/* Right Side - Image */}

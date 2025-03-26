@@ -24,13 +24,13 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                     {subtitle && (
                         <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What They Say</span>
                     )}
-                    <h2 className={`text-secondary text-4xl ${simple ? 'font-semibold' : 'mt-4 font-bold'}`}>{title}</h2>
+                    <h2 className={`text-secondary text-3xl lg:text-4xl ${simple ? 'font-semibold' : 'mt-4 font-bold'}`}>{title}</h2>
                 </div>
                 {!simple && (
                     <>
                         <div className="mt-5 grid w-full grid-cols-3 items-center">
                             <div className="col-span-12 lg:col-span-1">
-                                <blockquote className="text-secondary mb-5 text-3xl font-medium lg:mt-6 lg:mb-0">
+                                <blockquote className="text-secondary mb-5 text-2xl lg:text-3xl font-medium lg:mt-6 lg:mb-0 text-center lg:text-left">
                                     “We have seen changes in our village communities” <br />- Ongom Severino Opoko.
                                 </blockquote>
                             </div>
@@ -38,7 +38,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                                 <div className="col-span-12 lg:col-span-2 lg:px-10">
                                     {story_video ? (
 
-                                        <iframe src={story_video?.video} className="h-auto max-h-[450px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+                                        <iframe src={story_video?.video} className="h-auto min-h-[400px] max-h-[450px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                                     ) : (
                                         <img src="/images/ytube.png" alt="Video Placeholder" />
                                     )}
@@ -65,7 +65,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                     </Swiper>
                 </div>
                 {!simple && (
-                    <div className="w-full pt-20 text-center">
+                    <div className="w-full lg:pt-20 text-center">
                         <p>Support More Women Like Amina – Shop, Donate, or Partner with Us!</p>
                     </div>
                 )}

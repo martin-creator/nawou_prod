@@ -1,5 +1,6 @@
 import { TextLoop } from '@/components/motion-primitives/text-loop';
 import { Button } from '@/components/ui/button';
+import { Link } from '@inertiajs/react';
 
 export default function TopBanner() {
     return (
@@ -45,16 +46,20 @@ export default function TopBanner() {
                 <p className="mx-auto mt-0 max-w-4xl text-[20px] font-medium text-gray-600">
                     Empowering women in Uganda to create sustainable futures and transform communities.
                 </p>
-                <div className="mt-6 flex flex flex-col lg:flex-row justify-center gap-4">
-                    <Button className="bg-primary hover:primary/7 h-[42px] lg:w-[152px] cursor-pointer rounded-lg px-6 py-2 text-white">
-                        Donate Now
-                    </Button>
-                    <Button
-                        variant="outline"
-                        className="border-primary text-primary hover:text-primary h-[42px] lg:w-[152px] cursor-pointer rounded-lg px-6 py-2"
-                    >
-                        Learn more
-                    </Button>
+                <div className="mt-6 flex flex-col justify-center gap-4 lg:flex-row">
+                    <Link href={route('donate')} className="w-full">
+                        <Button className="bg-primary hover:primary/7 h-[42px] w-full cursor-pointer rounded-lg px-6 py-2 text-white lg:w-[152px]">
+                            Donate Now
+                        </Button>
+                    </Link>
+                    <Link href={route('about')} className="w-full">
+                        <Button
+                            variant="outline"
+                            className="border-primary text-primary hover:text-primary h-[42px] w-full cursor-pointer rounded-lg px-6 py-2 lg:w-[152px]"
+                        >
+                            Learn more
+                        </Button>
+                    </Link>
                 </div>
             </section>
             <img src="/images/hero.png" className="object-contain md:object-cover" />
