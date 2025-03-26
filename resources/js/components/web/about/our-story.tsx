@@ -42,7 +42,7 @@ export const OurStory = () => {
 
                 <div className="mt-5 w-full cursor-pointer bg-gray-100">
                     {story_video ? (
-                        <iframe src={story_video?.video} className="max-h-[540px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+                        <iframe src={story_video?.video} className="min-h-[540px] max-h-[540px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                     ) : (
                         <img src="/images/ytube.png" className="max-h-[540px] w-full rounded-xl object-cover hover:opacity-90" alt="" />
                     )}

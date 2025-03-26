@@ -10,7 +10,7 @@ export default function Counters() {
         {stats.map((stat, index) => (
           <div
             key={index}
-            className="w-full sm:w-[371px] bg-secondary/5 shadow-md rounded-[20px] flex flex-col justify-center items-center text-center px-6 py-5"
+            className="w-full sm:w-[340px] bg-secondary/5 shadow-md rounded-[20px] flex flex-col justify-center items-center text-center px-6 py-5"
           >
             <h2 className="text-5xl sm:text-6xl font-semibold text-secondary">
               {stat.value}

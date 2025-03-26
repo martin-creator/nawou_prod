@@ -45,7 +45,7 @@ export default function about() {
             </section>
 
             {/* figures */}
-            <section className="flex w-full flex-col items-center gap-[90px] px-[10px] py-15 lg:px-[104px] lg:py-25">
+            <section className="flex w-full items-center  px-[10px] py-15 lg:px-[104px] lg:py-25">
                 <Counters />
             </section>
             {/* Our Team */}
