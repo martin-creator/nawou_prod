@@ -47,12 +47,12 @@ export default function TopBanner() {
                     Empowering women in Uganda to create sustainable futures and transform communities.
                 </p>
                 <div className="mt-6 flex flex-col justify-center gap-4 lg:flex-row">
-                    <Link href={route('donate')} className="w-full">
+                    <Link href={route('donate')} className="w-full  lg:w-[152px]">
                         <Button className="bg-primary hover:primary/7 h-[42px] w-full cursor-pointer rounded-lg px-6 py-2 text-white lg:w-[152px]">
                             Donate Now
                         </Button>
                     </Link>
-                    <Link href={route('about')} className="w-full">
+                    <Link href={route('about')} className="w-full  lg:w-[152px]">
                         <Button
                             variant="outline"
                             className="border-primary text-primary hover:text-primary h-[42px] w-full cursor-pointer rounded-lg px-6 py-2 lg:w-[152px]"
