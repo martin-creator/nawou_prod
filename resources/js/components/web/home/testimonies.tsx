@@ -37,10 +37,8 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                             <div className="col-span-12 lg:col-span-2 lg:px-10">
                                 <div className="col-span-12 lg:col-span-2 lg:px-10">
                                     {story_video ? (
-                                        <video controls muted className="h-auto max-h-[450px] w-full rounded-lg">
-                                            <source src={story_video?.video}  />
-                                            Your browser does not support the video tag.
-                                        </video>
+
+                                        <iframe src={story_video?.video} className="h-auto max-h-[450px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                                     ) : (
                                         <img src="/images/ytube.png" alt="Video Placeholder" />
                                     )}

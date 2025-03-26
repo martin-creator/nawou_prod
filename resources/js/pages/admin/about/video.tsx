@@ -2,6 +2,7 @@ import EmptyState from '@/components/empty-state';
 import { ProgressiveBlur } from '@/components/motion-primitives/progressive-blur';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -38,6 +39,8 @@ export default function FAQs() {
     const [confirm, setConfirm] = useState(false);
     const [toDelete, setToDelete] = useState(null);
     const [editing, setEditing] = useState(null);
+
+    const [videoType, setVideoType] = useState('file');
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -88,22 +91,10 @@ export default function FAQs() {
                                 onMouseLeave={() => setIsHover(false)}
                             >
                                 <CardContent className="p-0">
-                                    <video controls className="h-[450px] w-full">
-                                        <source src={video?.video} type="video/mp4" />
-                                        Your browser does not support the video tag.
-                                    </video>
-                                    <ProgressiveBlur
-                                        className="pointer-events-none absolute bottom-0 left-0 h-[5%] w-full"
-                                        blurIntensity={0.5}
-                                        animate={isHover ? 'visible' : 'hidden'}
-                                        variants={{
-                                            hidden: { opacity: 0 },
-                                            visible: { opacity: 1 },
-                                        }}
-                                        transition={{ duration: 0.2, ease: 'easeOut' }}
-                                    />
-                                    <motion.div
-                                        className="absolute bottom-0 left-0 flex w-full justify-between bg-white p-0"
+                                    <iframe src={video?.video} className="h-[450px] w-full object-fit"  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+
+                                    <div
+                                        className="bottom-0 left-0 flex w-full justify-between bg-white p-0"
                                         animate={isHover ? 'visible' : 'hidden'}
                                         variants={{
                                             hidden: { opacity: 0 },
@@ -138,7 +129,7 @@ export default function FAQs() {
                                         >
                                             <Edit />
                                         </Button>
-                                    </motion.div>
+                                    </div>
                                 </CardContent>
                             </Card>
                         ) : (
@@ -169,14 +160,34 @@ export default function FAQs() {
                         <DialogTitle>{editing ? 'Editing' : 'Add'} Story Video</DialogTitle>
                         <form onSubmit={submit} className="space-y-4">
                             <div>
-                                <Label>Story Video</Label>
+                                <Label className='capitalize'>story video {videoType}</Label>
                                 <Input
-                                    type="file"
+                                    type={videoType}
                                     accept="video/*"
                                     disabled={processing}
-                                    onChange={(e) => setData('video', e.target.files[0])}
+                                    onChange={(e) => {
+                                        if (e.type == 'file') {
+                                            setData('video', e.target.files[0]);
+                                        } else {
+                                            setData('video', e.target.value);
+                                        }
+                                    }}
                                     required
+                                    className='mb-2'
                                 />
+                                <Label className="cursor-pointer items-center">
+                                    <Checkbox
+                                        checked={videoType == 'url'}
+                                        onCheckedChange={(val) => {
+                                            if (val) {
+                                                setVideoType('url');
+                                            } else {
+                                                setVideoType('file');
+                                            }
+                                        }}
+                                    />{' '}
+                                    Add video link instead.
+                                </Label>
                             </div>
 
                             <DialogFooter>

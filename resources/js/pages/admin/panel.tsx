@@ -1,7 +1,9 @@
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import StatGroupCard from '@/components/StatGroupCard';
+import StatsCard from '@/components/StatsCard';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
+import { FileStack, FileText, MessagesSquareIcon, Rss, Speech, Users, UserSquareIcon } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -11,24 +13,64 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 export default function Dashboard() {
+    const { whistle, contact, manuals, events, teams_, reports_ } = usePage().props;
+
+
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+                <StatGroupCard title={'Contact Stats & Shortcuts'}>
+                    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-3">
+                        <StatsCard
+                            title={'Newsletter Contacts'}
+                            value={events}
+                            icon={<UserSquareIcon />}
+                            link={route('newsletters')}
+                        />
+                        <StatsCard
+                            title={'Whistle Blowing'}
+                            value={whistle}
+                            icon={<Speech />}
+                            link={route('whistleblowers')}
+                        />
+                        <StatsCard
+                            title={'Contact Form Messages'}
+                            value={contact}
+                            icon={<MessagesSquareIcon />}
+                            link={route('contact')}
+                        />
                     </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+                </StatGroupCard>
+
+                <StatGroupCard title={'Other Stats  & Shortcuts'}>
+                    <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-4">
+                        <StatsCard
+                            title={'Training Manuals'}
+                            value={manuals}
+                            icon={<FileStack />}
+                            link={route('training_manuals')}
+                        />
+                        <StatsCard
+                            title={'Annual Reports'}
+                            value={reports_}
+                            icon={<FileText />}
+                            link={route('reports')}
+                        />
+                        <StatsCard
+                            title={'News & Events'}
+                            value={events}
+                            icon={<Rss />}
+                            link={route('news_and_events')}
+                        />
+                        <StatsCard
+                            title={'Teams'}
+                            value={teams_}
+                            icon={<Users />}
+                            link={route('teams')}
+                        />
                     </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="border-sidebar-border/70 dark:border-sidebar-border relative min-h-[100vh] flex-1 rounded-xl border md:min-h-min">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+                </StatGroupCard>
             </div>
         </AppLayout>
     );

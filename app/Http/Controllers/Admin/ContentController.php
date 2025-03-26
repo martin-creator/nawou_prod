@@ -21,7 +21,23 @@ class ContentController extends Controller
 
     public function dashboard()
     {
-        return Inertia::render('admin/panel');
+        $newsletters = Newsletter::count();
+        $whistle = Whistleblower::count();
+        $contact = Contact::count();
+        $manuals = TrainingManual::count();
+        $events = BlogOrNews::count();
+        $teams = Team::count();
+        $reports = AnnualReport::count();
+
+        return Inertia::render('admin/panel',[
+            'newsletters'=>$newsletters,
+            'whistle'=>$whistle,
+            'contact'=>$contact,
+            'manuals'=>$manuals,
+            'events'=>$events,
+            'teams_'=>$teams,
+            'reports_'=>$reports,
+        ]);
     }
 
     // newsletters post and get
@@ -126,13 +142,16 @@ class ContentController extends Controller
         if ($request->isMethod('post')) {
             // validate request
             $validated = $request->validate([
-                'url'        => 'required|file',
+                'url'        => 'required',
                 'caption'    => 'required|string',
                 'type'       => 'required|in:image,video',
                 'banner_url' => 'nullable|file',
             ]);
 
-            $validated['url'] = $request->file('url')->store('galleries', 'public');
+            if ($request->hasFile('url')) {
+                $validated['url'] = $request->file('url')->store('galleries', 'public');
+            }
+
             if ($request->hasFile('banner_url')) {
                 $validated['banner_url'] = $request->file('banner_url')->store('banners', 'public');
             }
@@ -515,10 +534,12 @@ class ContentController extends Controller
         if ($request->isMethod('post')) {
             // validate request 'video'
             $validated = $request->validate([
-                'video' => 'required|file|mimes:mp4,avi,mov,wmv,flv',
+                'video' => 'required',
             ]);
 
-            $validated['video'] = $request->file('video')->store('story_videos', 'public');
+            if($request->hasFile('video')){
+                $validated['video'] = $request->file('video')->store('story_videos', 'public');
+            }
 
             // save to database
             StoryVideo::create($validated);
@@ -543,10 +564,12 @@ class ContentController extends Controller
     {
         // validate request 'video'
         $validated = $request->validate([
-            'video' => 'required|file|mimes:mp4,avi,mov,wmv,flv',
+            'video' => 'required',
         ]);
 
-        $validated['video'] = $request->file('video')->store('story_videos', 'public');
+        if($request->hasFile('video')){
+            $validated['video'] = $request->file('video')->store('story_videos', 'public');
+        }
 
         // update database
         StoryVideo::find($id)->update($validated);

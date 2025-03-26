@@ -1,6 +1,7 @@
 import { GalleryItem } from '@/components/gallery-item';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 
 import { Dialog, DialogContent, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -35,6 +36,8 @@ export default function Gallery() {
         banner_url: null,
     });
 
+    const [videoType, setVideoType] = useState('file');
+
     const [modalOpen, setModalOpen] = useState(false);
 
     const submit: FormEventHandler = (e) => {
@@ -68,9 +71,11 @@ export default function Gallery() {
                     <>
                         <Card className="rounded-md shadow-none">
                             <CardHeader className="flex border-b pb-5">
-                                <CardTitle className="flex justify-between items-center">
+                                <CardTitle className="flex items-center justify-between">
                                     <h4 className="text-xl">Gallery</h4>
-                                    <Button onClick={() => setModalOpen(true)} variant={'outline'} size={'sm'}><Plus /> Add to gallery</Button>
+                                    <Button onClick={() => setModalOpen(true)} variant={'outline'} size={'sm'}>
+                                        <Plus /> Add to gallery
+                                    </Button>
                                 </CardTitle>
                             </CardHeader>
                             <CardContent>
@@ -118,15 +123,39 @@ export default function Gallery() {
                                 </SelectContent>
                             </Select>
                         </div>
+
                         <div>
-                            <Label className="capitalize">{data.type} File</Label>
+                            <Label className="capitalize">{data.type} {videoType}</Label>
                             <Input
-                                type="file"
+                                type={data.type=='video'?videoType:'file'}
                                 accept={`${data.type}/*`}
                                 disabled={processing}
-                                onChange={(e) => setData('url', e.target.files[0])}
+                                onChange={(e) => {
+                                    if(e.type =='file'){
+                                        setData('url', e.target.files[0])
+                                    }else{
+                                        setData('url', e.target.value)
+                                    }
+                                }}
                                 required
+                                className="mb-1"
                             />
+                            {data.type == 'video' ? (
+                                <Label className="cursor-pointer items-center">
+                                    <Checkbox checked={videoType=='url'}
+                                        onCheckedChange={(val) => {
+                                            if(val){
+                                                setVideoType('url')
+                                            }else{
+                                                setVideoType('file')
+                                            }
+                                        }}
+                                    />{' '}
+                                    Add video link instead.
+                                </Label>
+                            ) : (
+                                <></>
+                            )}
                         </div>
                         <div>
                             <Label className="capitalize">{data.type} Caption</Label>

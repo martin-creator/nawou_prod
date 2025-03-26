@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
@@ -68,7 +67,6 @@ class WebController extends Controller
         return Inertia::render('web/programs/education-skills');
     }
 
-
     /**
      * News and Events page
      */
@@ -83,23 +81,23 @@ class WebController extends Controller
      */
     public function news_or_events_details($type, $slug)
     {
-        $data = BlogOrNews::where('slug', $slug)->first();
+        $data    = BlogOrNews::where('slug', $slug)->first();
         $related = BlogOrNews::where('type', $type)->where('slug', '!=', $slug)->latest()->limit(3)->get();
-        if(!$data){
+        if (! $data) {
             abort(404);
         }
         // render event if type is events
-        if($type == 'events'){
+        if ($type == 'events') {
             return Inertia::render('web/blog/event', [
-                'slug' => $slug,
-                'event' => $data,
+                'slug'    => $slug,
+                'event'   => $data,
                 'related' => $related,
             ]);
         }
         // render news if type is news
         return Inertia::render('web/blog/post', [
-            'slug' => $slug,
-            'post' => $data,
+            'slug'    => $slug,
+            'post'    => $data,
             'related' => $related,
         ]);
     }
@@ -109,8 +107,8 @@ class WebController extends Controller
      */
     public function resources()
     {
-        $manuals = Inertia::defer(fn () => TrainingManual::latest()->get());
-        $gallery = Inertia::defer(fn () => Gallery::latest()->get()->groupBy('type'));
+        $manuals = Inertia::defer(fn() => TrainingManual::latest()->get());
+        $gallery = Inertia::defer(fn() => Gallery::latest()->get()->groupBy('type'));
         return Inertia::render('web/resources', [
             'manuals' => $manuals,
             'gallery' => $gallery,
@@ -133,9 +131,9 @@ class WebController extends Controller
     public function annual_report(Request $request)
     {
         $reportId = $request->query('report');
-        $report = AnnualReport::find($reportId);
-        if(!$report){
-            $report = AnnualReport::orderBy('year','desc')->first();
+        $report   = AnnualReport::find($reportId);
+        if (! $report) {
+            $report = AnnualReport::orderBy('year', 'desc')->first();
         }
         return Inertia::render('web/annual-report', [
             'report' => $report,
@@ -167,7 +165,6 @@ class WebController extends Controller
         return Inertia::render('web/donate');
     }
 
-
     /**
      * Partner page
      */
@@ -191,7 +188,6 @@ class WebController extends Controller
     {
         return Inertia::render('web/membership');
     }
-
 
     /**
      * Shop page

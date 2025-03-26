@@ -28,7 +28,6 @@ export default function AnnualReport({
                 </div>
 
                 <div className="flex flex-col items-center gap-6 lg:flex-row">
-                    <img src="/images/books.png" alt="" className="w-[360px]" />
                     <div className="flex flex-col lg:px-[80px]">
                         <h2 className="text-secondary mt-0 flex items-center gap-1 text-2xl font-medium">
                             Our impact in <YearSelect setYear={setSelectedYear} year={selectedYear} />
@@ -44,11 +43,12 @@ export default function AnnualReport({
                                     View Full Report
                                 </Button>
                             </Link>
-                            <a href={selectedYear?.report_file} download={`${selectedYear?.year} Annual Report`} target="_blank" rel="noopener noreferrer">
-                            <Button className="h-[42px] rounded-lg px-10 py-2 lg:h-[46px]">Download Report</Button>
+                            <a href={selectedYear?.report_file} download={`${selectedYear?.year} Annual Report`} target="_blank" rel="noopener noreferrer" className='w-full'>
+                            <Button className="h-[42px] w-full rounded-lg px-10 py-2 lg:h-[46px]">Download Report</Button>
                             </a>
                         </div>
                     </div>
+                    <img src="/images/books.png" alt="" className="w-[360px]" />
                 </div>
             </div>
             {image && (
