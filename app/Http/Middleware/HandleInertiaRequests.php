@@ -49,9 +49,9 @@ class HandleInertiaRequests extends Middleware
         $reports = Inertia::defer(fn () => AnnualReport::orderBy('year','desc')->get());
         $news_and_events = Inertia::defer(fn () => BlogOrNews::latest()->get());
         $testimonials = Testimonial::latest()->get();
-        $teams = Team::latest()->get()->groupBy('type');
+        $teams = Team::orderBy('id','asc')->get()->groupBy('type');
         $faqs = FAQ::latest()->get();
-        $story_video = StoryVideo::latest()->first();
+        $story_video = StoryVideo::latest()->get()->groupBy('page')->map->first();
 
         return [
             ...parent::share($request),

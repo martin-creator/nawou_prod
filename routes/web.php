@@ -57,6 +57,7 @@ Route::prefix('panel')->group(function () {
             // Route::get('/about', 'about')->name('about');
             // team
             Route::match(['get', 'post', 'delete', 'patch'], '/about/teams', 'team')->name('teams');
+            Route::post('/about/teams/update', 'team_update')->name('teams.update');
             // testimonies
             Route::match(['get', 'post', 'delete', 'patch'], '/about/testimonies', 'testimonies')->name('testimonies');
             // faqs

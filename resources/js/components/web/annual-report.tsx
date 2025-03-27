@@ -18,8 +18,8 @@ export default function AnnualReport({
 }: AnnualReportProps) {
     const [selectedYear, setSelectedYear] = React.useState(null);
     return (
-        <section className={`${className} flex w-full items-center justify-between overflow-hidden py-10 lg:max-h-[714px] lg:py-15`}>
-            <div className="w-full items-center justify-center px-5 lg:max-w-7xl lg:px-20">
+        <section className={`${className} flex w-full items-center justify-between overflow-hidden py-10 lg:max-h-[714px] lg:py-10`}>
+            <div className="w-full items-center justify-center px-5  lg:px-20">
                 <div className="py-5">
                     {subtitle && (
                         <span className="bg-secondary/5 text-secondary rounded-2xl px-4 py-3 text-[20px] font-medium uppercase">{subtitle}</span>
@@ -27,7 +27,8 @@ export default function AnnualReport({
                     <h2 className="text-secondary mt-4 text-[32px] font-bold">{title}</h2>
                 </div>
 
-                <div className="flex flex-col items-center gap-6 lg:flex-row">
+                <div className={`flex flex-col w-full items-center ${image?'':'justify-between'} gap-6 lg:flex-row`}>
+                {image && (<img src="/images/books.png" alt="" className="w-[360px]" />)}
                     <div className="flex flex-col lg:px-[80px]">
                         <h2 className="text-secondary mt-0 flex items-center gap-1 text-2xl font-medium">
                             Our impact in <YearSelect setYear={setSelectedYear} year={selectedYear} />
@@ -48,7 +49,7 @@ export default function AnnualReport({
                             </a>
                         </div>
                     </div>
-                    <img src="/images/books.png" alt="" className="w-[360px]" />
+                    {!image && (<img src="/images/books.png" alt="" className="w-[360px]" />)}
                 </div>
             </div>
             {image && (

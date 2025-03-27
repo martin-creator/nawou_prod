@@ -22,7 +22,7 @@ const sidebarNavItems: NavItem[] = [
         icon: null,
     },
     {
-        title: 'Story Video',
+        title: 'Story Videos',
         url: '/panel/about/story-video',
         icon: null,
     },
@@ -30,12 +30,11 @@ const sidebarNavItems: NavItem[] = [
 
 export default function AboutUsLayout({ children }: { children: React.ReactNode }) {
     const currentPath = window.location.pathname;
-
     return (
-        <div className="px-0 py-1">
-            <div className="flex flex-col ">
+        <div className="px-0 py-2">
+            <div className="flex flex-col">
                 <aside className="w-full max-w-xl lg:w-35">
-                    <nav className="flex  space-y-1 space-x-3">
+                    <nav className="flex flex-col lg:flex-row p-2 lg:p-0 space-y-2 space-x-3">
                         {sidebarNavItems.map((item) => (
                             <Button
                                 key={item.url}

@@ -415,29 +415,33 @@ class ContentController extends Controller
             Team::destroy($id);
 
             return redirect()->back()->with('success', 'Your news or event has been deleted successfully');
-        } elseif ($request->isMethod('patch')) {
-            $id = $request->input('id');
-            // validate request 'name','title','avatar','type','description'
-            $validated = $request->validate([
-                'name'        => 'required|string',
-                'title'       => 'required|string',
-                'type'        => 'required|string',
-                'description' => 'required|string',
-            ]);
-
-            if ($request->hasFile('avatar')) {
-                $validated['avatar'] = $request->file('avatar')->store('teams', 'public');
-            }
-
-            // update database
-            Team::find($id)->update($validated);
-
-            return redirect()->back()->with('success', 'Team member has been updated successfully');
-        } else {
-            $teams = Inertia::defer(fn() => Team::latest('updated_at')->get());
+        }else {
+            $teams = Inertia::defer(fn() => Team::orderBy('id','asc')->get());
             return Inertia::render('admin/about/team', ['teams' => $teams]);
         }
     }
+
+    // team_update
+    public function team_update(Request $request){
+        $id = $request->input('id');
+        // validate request 'name','title','avatar','type','description'
+        $validated = $request->validate([
+            'name'        => 'required|string',
+            'title'       => 'required|string',
+            'type'        => 'required|string',
+            'description' => 'required|string',
+        ]);
+
+        if ($request->hasFile('avatar')) {
+            $validated['avatar'] = $request->file('avatar')->store('teams', 'public');
+        }
+
+        // update database
+        Team::find($id)->update($validated);
+
+        return redirect()->back()->with('success', 'Team member has been updated successfully');
+    }
+
 
     // testimonies
     public function testimonies(Request $request)
@@ -535,6 +539,7 @@ class ContentController extends Controller
             // validate request 'video'
             $validated = $request->validate([
                 'video' => 'required',
+                'page' => 'required|in:home,about,donation|unique:story_videos,page',
             ]);
 
             if($request->hasFile('video')){
@@ -554,8 +559,8 @@ class ContentController extends Controller
 
             return redirect()->back()->with('success', 'Your story video has been deleted successfully');
         } else {
-            $story_videos = Inertia::defer(fn() => StoryVideo::latest()->first());
-            return Inertia::render('admin/about/video', ['video' => $story_videos]);
+            $story_videos = Inertia::defer(fn() => StoryVideo::latest()->get());
+            return Inertia::render('admin/about/video', ['videos' => $story_videos]);
         }
     }
 

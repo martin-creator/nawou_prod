@@ -58,7 +58,7 @@ export default function OurTeam() {
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         if (editing) {
-            patch(route('teams', { id: editing }), {
+            post(route('teams.update', { id: editing }), {
                 onSuccess: () => {
                     toast.success(`Team member updated successfully!`);
                     setModalOpen(false);

@@ -16,6 +16,7 @@ type TestinonyProps = {
 export default function Testimonies({ title = 'Testimonials', subtitle = 'What They Say', simple = false }: TestinonyProps) {
     const isMobile = useIsMobile();
     const { testimonials, story_video } = usePage().props;
+    const { url } = usePage();
 
     return (
         <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
@@ -38,7 +39,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                                 <div className="col-span-12 lg:col-span-2 lg:px-10">
                                     {story_video ? (
 
-                                        <iframe src={story_video?.video} className="h-auto min-h-[400px] max-h-[450px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+                                        <iframe src={url=='/donate'?story_video?.donation?.video:story_video?.home?.video} className="h-auto min-h-[410px] max-h-[450px] w-full rounded-lg" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
                                     ) : (
                                         <img src="/images/ytube.png" alt="Video Placeholder" />
                                     )}
@@ -65,7 +66,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
                     </Swiper>
                 </div>
                 {!simple && (
-                    <div className="w-full lg:pt-20 text-center">
+                    <div className="w-full pt-0 lg:pt-5 text-center">
                         <p>Support More Women Like Amina – Shop, Donate, or Partner with Us!</p>
                     </div>
                 )}

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('story_videos', function (Blueprint $table) {
             $table->id();
             $table->string('video');
+            $table->enum('page',['home','about','donation'])->default('home');
             $table->timestamps();
         });
     }

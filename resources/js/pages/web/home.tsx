@@ -25,7 +25,9 @@ export default function home() {
 
             <WhatWeDo />
 
-            <AnnualReport />
+            <section className="flex p-0 pt-1 lg:p-[50px] lg:px-[70px] lg:pb-0">
+                <AnnualReport image={false} />
+            </section>
 
             <OurPartners />
 

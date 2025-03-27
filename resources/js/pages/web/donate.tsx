@@ -46,7 +46,7 @@ export default function donate() {
             </section>
 
             <Testimonies subtitle='' title='Impact' />
-            <AnnualReport className='bg-white' subtitle='' image={false} title='Annual Report' />
+            <AnnualReport className='bg-white' subtitle='' image={true} title='Annual Report' />
             <FAQs  />
         </WebLayout>
     );

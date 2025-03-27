@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 class StoryVideo extends Model
 {
     // title, description, video
-    protected $fillable = ['video'];
+    protected $fillable = ['video','page'];
 
     public function getVideoAttribute($value)
     {

@@ -9,6 +9,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
+import { toast } from 'sonner';
 
 interface LoginForm {
     email: string;
@@ -31,6 +32,11 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(route('login'), {
+            onError: (errors) => {
+                for (const key in errors) {
+                    toast.error(`${key} error`, { description: errors[key], closeButton: true, className: 'capitalize' });
+                }
+            },
             onFinish: () => reset('password'),
         });
     };
