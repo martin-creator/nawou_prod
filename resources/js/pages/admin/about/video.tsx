@@ -102,7 +102,7 @@ export default function FAQs() {
                                             className="relative overflow-hidden rounded-md p-0 shadow-none w-full"
                                             onMouseEnter={() => setIsHover(true)}
                                             onMouseLeave={() => setIsHover(false)}
-                                            key={index}
+                                            // key={index}
                                         >
                                             <CardContent className="p-0">
                                                 <iframe
