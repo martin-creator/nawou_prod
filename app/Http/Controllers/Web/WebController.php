@@ -35,6 +35,14 @@ class WebController extends Controller
         return Inertia::render('web/programs');
     }
 
+    // program_details
+    /**
+     * Program details page
+     */
+    public function program_details($slug){
+        return Inertia::render("web/programs/{$slug}");
+    }
+
     /**
      * Economic Empowerment page
      */

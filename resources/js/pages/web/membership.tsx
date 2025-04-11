@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
 import { Head } from '@inertiajs/react';
@@ -38,7 +39,7 @@ export default function Page() {
                         <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">3. Complete Required Documentation</h2>
                         <p className="text-[20px] font-medium text-[#585858]">After approval, you'll need to:</p>
                         <ul className="ml-6 list-outside list-disc space-y-2">
-                            <li className="text-[20px] font-medium text-[#585858]">Fill in the NAWOU membership registration form</li>
+                            <li className="text-[20px] font-medium text-[#585858]">Fill in the NAWOU membership registration form <Button variant={'link'} className='p-0'>Download</Button></li>
                             <li className="text-[20px] font-medium text-[#585858]">Complete the NAWOU membership Profile Form</li>
                             <li className="text-[20px] font-medium text-[#585858]">
                                 Submit a copy of your organization's constitution or other supporting legal documents

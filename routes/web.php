@@ -14,6 +14,7 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/programs/advocacy-leadership', 'advocacy_leadership')->name('programs.advocacy');
     Route::get('/programs/health-wellbeing', 'health_wellbeing')->name('programs.health');
     Route::get('/programs/education-skills', 'education_skills')->name('programs.education');
+    Route::get('/programs/{slug}', 'program_details')->name('programs.program');
 
     Route::get('/news-and-events', 'news_and_events')->name('news_and_events');
     Route::get('/news-and-events/{type}/{slug}', 'news_or_events_details')->name('news_or_events_details');

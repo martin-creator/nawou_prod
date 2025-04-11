@@ -24,7 +24,7 @@ export default function donate() {
 
                 <div className="mx-auto w-full">
                     <div className="bg-secondary/5 mt-[40px] lg:h-[540px] w-full cursor-pointer">
-                        <img src="/images/women.jpg" className="max-h-[540px] w-full rounded-none object-cover hover:opacity-90" alt="" />
+                        <img src="/images/2.jpg" className="max-h-[540px] w-full rounded-none object-cover hover:opacity-90" alt="" />
                     </div>
                 </div>
             </section>

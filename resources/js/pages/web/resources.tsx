@@ -19,14 +19,17 @@ export default function resources() {
             <TitleBanner title={'Resources'} />
 
             <section className="px-[10px] pt-5 lg:px-[104px] lg:pt-5">
-                <blockquote className="border-primary flex flex-col gap-[16px] border-l-[8px] py-5 pl-6">
+                <blockquote className="border-primary mb-10 flex flex-col gap-[16px] border-l-[8px] py-5 pl-6">
                     <h2 className="text-secondary scroll-m-20 text-3xl font-semibold tracking-tight lg:text-4xl">Explore Our Resources & Insights</h2>
                     <p className="text-[20px] font-medium text-[#585858]">
                         Stay informed and inspired with our latest reports, publications, and media content.
                     </p>
                 </blockquote>
+
+                <div className="my-10">
+                    <AnnualReport image={false} />
+                </div>
             </section>
-            <AnnualReport subtitle="" className="bg-white" />
 
             <section className={`px-[10px] pt-5 lg:px-[104px] lg:pt-5`}>
                 <h2 className="text-secondary mt-4 text-[32px] font-bold">Training Manuals and Guides</h2>

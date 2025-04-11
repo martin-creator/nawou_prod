@@ -39,7 +39,7 @@ export default function MissionSection() {
 
             {/* Right Side - Image */}
             <div className="bg-primary hidden rounded-4xl lg:block">
-                <img src="/images/image1.png" alt="Women walking in the fields" className="h-auto w-full rounded-3xl shadow-lg" />
+                <img src="/images/1.jpg" alt="Women walking in the fields" className="h-[495px] w-[503px] rounded-3xl shadow-lg object-cover" />
             </div>
         </section>
     );

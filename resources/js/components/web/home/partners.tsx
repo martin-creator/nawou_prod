@@ -2,7 +2,7 @@ import { PartnerLogos } from '../partners';
 
 export default function OurPartners() {
     return (
-        <section className="bg-white flex w-full items-center justify-between overflow-hidden py-15 lg:py-25">
+        <section className="flex w-full items-center justify-between overflow-hidden bg-white py-15 lg:py-25">
             <div className="w-full px-5 lg:px-20">
                 <div className="py-5">
                     <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">Who We Work With</span>

@@ -242,3 +242,8 @@
 .swiper-pagination {
     margin-top: 10px !important;
 }
+
+.hide-scrollbar {
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+}
