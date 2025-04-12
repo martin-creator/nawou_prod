@@ -10,8 +10,6 @@ import { Loader } from 'lucide-react';
 export default function resources() {
     const { manuals, gallery } = usePage().props;
 
-    console.log('Manuals', manuals);
-
     return (
         <WebLayout>
             <Head title="Resources" />
