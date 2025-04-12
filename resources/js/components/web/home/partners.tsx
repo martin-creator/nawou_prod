@@ -12,7 +12,7 @@ export default function OurPartners() {
                 <div className="mt-5 grid grid-cols-6 gap-5">
                     <h2 className="text-secondary col-span-full text-2xl font-medium lg:col-span-1">Funding Partners</h2>
                     <div className="col-span-full lg:col-span-5">
-                        <PartnerLogos />
+                        <PartnerLogos parners />
                     </div>
                 </div>
                 <div className="mt-5 grid grid-cols-6 gap-5">

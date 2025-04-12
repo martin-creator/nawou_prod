@@ -7,11 +7,14 @@ use App\Models\BlogOrNews;
 use App\Models\Contact;
 use App\Models\FAQ;
 use App\Models\Gallery;
+use App\Models\Memberships;
 use App\Models\Newsletter;
+use App\Models\Partnerships;
 use App\Models\StoryVideo;
 use App\Models\Team;
 use App\Models\Testimonial;
 use App\Models\TrainingManual;
+use App\Models\Volunteers;
 use App\Models\Whistleblower;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -22,21 +25,21 @@ class ContentController extends Controller
     public function dashboard()
     {
         $newsletters = Newsletter::count();
-        $whistle = Whistleblower::count();
-        $contact = Contact::count();
-        $manuals = TrainingManual::count();
-        $events = BlogOrNews::count();
-        $teams = Team::count();
-        $reports = AnnualReport::count();
+        $whistle     = Whistleblower::count();
+        $contact     = Contact::count();
+        $manuals     = TrainingManual::count();
+        $events      = BlogOrNews::count();
+        $teams       = Team::count();
+        $reports     = AnnualReport::count();
 
-        return Inertia::render('admin/panel',[
-            'newsletters'=>$newsletters,
-            'whistle'=>$whistle,
-            'contact'=>$contact,
-            'manuals'=>$manuals,
-            'events'=>$events,
-            'teams_'=>$teams,
-            'reports_'=>$reports,
+        return Inertia::render('admin/panel', [
+            'newsletters' => $newsletters,
+            'whistle'     => $whistle,
+            'contact'     => $contact,
+            'manuals'     => $manuals,
+            'events'      => $events,
+            'teams_'      => $teams,
+            'reports_'    => $reports,
         ]);
     }
 
@@ -54,7 +57,7 @@ class ContentController extends Controller
             Newsletter::create($validated);
 
             return redirect()->back()->with('success', 'You have successfully subscribed to our newsletter');
-        }elseif ($request->isMethod('delete')) {
+        } elseif ($request->isMethod('delete')) {
             // validate request
             $id = $request->input('id');
 
@@ -92,7 +95,7 @@ class ContentController extends Controller
             Whistleblower::create($validated);
 
             return redirect()->back()->with('success', 'Your report has been submitted successfully');
-        }elseif ($request->isMethod('delete')) {
+        } elseif ($request->isMethod('delete')) {
             // validate request
             $id = $request->input('id');
 
@@ -100,7 +103,7 @@ class ContentController extends Controller
             Whistleblower::destroy($id);
 
             return redirect()->back()->with('success', 'Message has been deleted successfully');
-        }  else {
+        } else {
             $whistleblowers = Inertia::defer(fn() => Whistleblower::latest()->get());
             return Inertia::render('admin/whistleblower', ['whistleblowers' => $whistleblowers]);
         }
@@ -121,7 +124,7 @@ class ContentController extends Controller
             Contact::create($validated);
 
             return redirect()->back()->with('success', 'Your message has been submitted successfully');
-        }elseif ($request->isMethod('delete')) {
+        } elseif ($request->isMethod('delete')) {
             // validate request
             $id = $request->input('id');
 
@@ -273,7 +276,6 @@ class ContentController extends Controller
         return redirect()->back()->with('success', 'Story video has been updated successfully');
     }
 
-
     // reports post and get
     public function reports(Request $request)
     {
@@ -415,14 +417,15 @@ class ContentController extends Controller
             Team::destroy($id);
 
             return redirect()->back()->with('success', 'Your news or event has been deleted successfully');
-        }else {
-            $teams = Inertia::defer(fn() => Team::orderBy('id','asc')->get());
+        } else {
+            $teams = Inertia::defer(fn() => Team::orderBy('id', 'asc')->get());
             return Inertia::render('admin/about/team', ['teams' => $teams]);
         }
     }
 
     // team_update
-    public function team_update(Request $request){
+    public function team_update(Request $request)
+    {
         $id = $request->input('id');
         // validate request 'name','title','avatar','type','description'
         $validated = $request->validate([
@@ -441,7 +444,6 @@ class ContentController extends Controller
 
         return redirect()->back()->with('success', 'Team member has been updated successfully');
     }
-
 
     // testimonies
     public function testimonies(Request $request)
@@ -539,10 +541,10 @@ class ContentController extends Controller
             // validate request 'video'
             $validated = $request->validate([
                 'video' => 'required',
-                'page' => 'required|in:home,about,donation|unique:story_videos,page',
+                'page'  => 'required|in:home,about,donation|unique:story_videos,page',
             ]);
 
-            if($request->hasFile('video')){
+            if ($request->hasFile('video')) {
                 $validated['video'] = $request->file('video')->store('story_videos', 'public');
             }
 
@@ -572,7 +574,7 @@ class ContentController extends Controller
             'video' => 'required',
         ]);
 
-        if($request->hasFile('video')){
+        if ($request->hasFile('video')) {
             $validated['video'] = $request->file('video')->store('story_videos', 'public');
         }
 
@@ -580,6 +582,34 @@ class ContentController extends Controller
         StoryVideo::find($id)->update($validated);
 
         return redirect()->back()->with('success', 'Story video has been updated successfully');
+    }
+
+    // form_submissions
+    public function form_submissions(Request $request)
+    {
+        $voluteers   = Inertia::defer(fn() => Volunteers::latest()->get());
+        $partners    = Inertia::defer(fn() => Partnerships::latest()->get());
+        $memberships = Inertia::defer(fn() => Memberships::latest()->get());
+        return Inertia::render('admin/submissions',
+            [
+                'volunteers'  => $voluteers,
+                'partners'    => $partners,
+                'memberships' => $memberships,
+            ]
+        );
+    }
+
+    // form_submission_destroy
+    public function form_submission_destroy(Request $request, $type, $id)
+    {
+        // delete from database
+        if ($type == 'volunteers') {
+            Volunteers::destroy($id);
+        } elseif ($type == 'partnerships') {
+            Partnerships::destroy($id);
+        } elseif ($type == 'memberships') {
+            Memberships::destroy($id);
+        }
     }
 
 }

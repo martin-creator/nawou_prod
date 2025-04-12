@@ -60,18 +60,18 @@ export default function ProgramPage() {
                 <h2 className="text-secondary mt-10 text-[32px] font-bold">Projects</h2>
             </section>
             <Tabs defaultValue={'1'} className="w-full overflow-hidden py-15 lg:py-10">
-                <div className="hide-scrollbar mb-5 pb-5">
-                    <TabsList className="flex flex-col gap-2 bg-white px-3 lg:mb-0 lg:flex-row lg:gap-4 lg:px-[10px] lg:px-[104px] lg:pt-5">
-                        <TabsTrigger value="1" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                <div className="hide-scrollbar px-3 lg:mb-0  lg:px-[10px]  lg:px-[104px] lg:pt-5">
+                    <TabsList className="flex w-full gap-2 bg-white flex-col  lg:flex-row h-auto p-2">
+                        <TabsTrigger value="1" className={`lg:min-h-[42px] w-full cursor-pointer text-xl`}>
                             WAVE Project
                         </TabsTrigger>
-                        <TabsTrigger value="2" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                        <TabsTrigger value="2" className={`lg:min-h-[42px] w-full cursor-pointer text-xl`}>
                             Movement Strengthening Project
                         </TabsTrigger>
-                        <TabsTrigger value="3" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                        <TabsTrigger value="3" className={`lg:min-h-[42px] w-full cursor-pointer text-xl`}>
                             Democratic Accountability Project
                         </TabsTrigger>
-                        <TabsTrigger value="4" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                        <TabsTrigger value="4" className={`lg:min-h-[42px] w-full cursor-pointer text-xl`}>
                             HWYP
                         </TabsTrigger>
                         {/* <TabsTrigger value="5" className={`min-h-[42px] w-full cursor-pointer text-xl`}>

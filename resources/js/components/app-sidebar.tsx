@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, MessagesSquareIcon, Rss, Speech, UserSquareIcon } from 'lucide-react';
+import { BookOpen, BookOpenText, FileBadge, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, MessagesSquareIcon, Rss, Speech, UserSquareIcon } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -12,6 +12,11 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         url: '/panel',
         icon: LayoutGrid,
+    },
+    {
+        title: 'Form Submissions',
+        url: '/panel/submissions',
+        icon: FileBadge,
     },
     {
         title: 'News & Events',

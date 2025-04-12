@@ -58,23 +58,25 @@ export default function ProgramPage() {
                 <h2 className="text-secondary mt-10 text-[32px] font-bold">Projects</h2>
             </section>
             <Tabs defaultValue={'1'} className="w-full overflow-hidden py-15 lg:py-10">
-                <TabsList className="mb-5 flex flex-col gap-2 bg-white px-3 lg:mb-0 lg:flex-row lg:gap-4 lg:px-[10px] lg:px-[104px] lg:pt-5">
-                    <TabsTrigger value="1" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        Tipin and Kor’s Rights
-                    </TabsTrigger>
-                    <TabsTrigger value="2" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        VAWG
-                    </TabsTrigger>
-                    <TabsTrigger value="3" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        FGM & CEFM
-                    </TabsTrigger>
-                    <TabsTrigger value="4" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        LEAP
-                    </TabsTrigger>
-                    <TabsTrigger value="5" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        GEWE
-                    </TabsTrigger>
-                </TabsList>
+                <div className="hide-scrollbar  px-3 lg:mb-0 lg:px-[10px] lg:px-[104px] lg:pt-5">
+                    <TabsList className="flex w-full h-auto flex-col gap-2 bg-white p-2 lg:flex-row">
+                        <TabsTrigger value="1" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                            Tipin and Kor’s Rights
+                        </TabsTrigger>
+                        <TabsTrigger value="2" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                            VAWG
+                        </TabsTrigger>
+                        <TabsTrigger value="3" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                            FGM & CEFM
+                        </TabsTrigger>
+                        <TabsTrigger value="4" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                            LEAP
+                        </TabsTrigger>
+                        <TabsTrigger value="5" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
+                            GEWE
+                        </TabsTrigger>
+                    </TabsList>
+                </div>
                 <TabsContent value="1" className="px-[10px] pt-5 lg:px-[104px]">
                     <section className="flex flex-col items-center gap-10 lg:flex-row">
                         {/* Left Side - Content */}
@@ -317,8 +319,13 @@ export default function ProgramPage() {
                         </div>
                     </section>
                     <p className="mx-auto mt-10 text-[16px] font-medium text-[#585858] lg:text-justify">
-                    The project ensured Women’s networks and organisations are strengthened and effectively contribute to protection of women and girls from violence. This resulted into favorable social norms, attitudes and behaviors being promoted at community and individual levels to prevent VAWG and support SRHR; Women’s voice and agency strengthened to advocate for the development and implementation of laws and policies on eliminating VAWG in Uganda; capacity of women rights organisations and NAWOU district networks strengthened to advocate for women’s and girl’s SRHR and a violence free environment.  <br />
-                    The project adopted strategies on Working with and through NAWOU district networks; using the Community Based Action Teams (COMBAT) model and Empowerment of women and girls to resist violence and engage duty bearers.
+                        The project ensured Women’s networks and organisations are strengthened and effectively contribute to protection of women and
+                        girls from violence. This resulted into favorable social norms, attitudes and behaviors being promoted at community and
+                        individual levels to prevent VAWG and support SRHR; Women’s voice and agency strengthened to advocate for the development and
+                        implementation of laws and policies on eliminating VAWG in Uganda; capacity of women rights organisations and NAWOU district
+                        networks strengthened to advocate for women’s and girl’s SRHR and a violence free environment.  <br />
+                        The project adopted strategies on Working with and through NAWOU district networks; using the Community Based Action Teams
+                        (COMBAT) model and Empowerment of women and girls to resist violence and engage duty bearers.
                     </p>
                 </TabsContent>
             </Tabs>

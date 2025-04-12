@@ -46,7 +46,10 @@ export default function donate() {
             </section>
 
             <Testimonies subtitle='' title='Impact' />
-            <AnnualReport className='bg-white' subtitle='' image={true} title='Annual Report' />
+            <section className="bg-white mt-15 px-[10px] py-5 lg:px-[104px] lg:py-5">
+
+            <AnnualReport image={false} title='Annual Report' />
+            </section>
             <FAQs  />
         </WebLayout>
     );
