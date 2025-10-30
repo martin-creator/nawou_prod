@@ -26,10 +26,37 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-export default function Gallery() {
-    const { galleries } = usePage().props;
+interface GalleryItem {
+    id: number;
+    url: string;
+    caption: string;
+    type: 'image' | 'video';
+    banner_url?: string;
+}
 
-    const { data, setData, post, processing, reset } = useForm({
+interface GalleryLink {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
+
+interface PageProps {
+    galleries: {
+        data: GalleryItem[];
+        links: GalleryLink[];
+    };
+    [key: string]: any;
+}
+
+export default function Gallery() {
+    const { galleries } = usePage<PageProps>().props;
+
+    const { data, setData, post, processing, reset } = useForm<{
+        url: File | string | null;
+        caption: string;
+        type: 'image' | 'video';
+        banner_url: File | null;
+    }>({
         url: null,
         caption: '',
         type: 'image',
@@ -89,14 +116,16 @@ export default function Gallery() {
                                     <PaginationContent>
                                         {galleries?.links.map((link, index) => (
                                             <PaginationItem key={index}>
-                                                <Link href={link.url} method="get" as="button" only={['galleries']} preserveScroll prefetch>
-                                                    <PaginationLink
-                                                        href={link.url}
-                                                        size={'sm'}
-                                                        isActive={link.active}
-                                                        dangerouslySetInnerHTML={{ __html: link.label }}
-                                                    />
-                                                </Link>
+                                                {link.url && (
+                                                    <Link href={link.url} method="get" as="button" only={['galleries']} preserveScroll prefetch>
+                                                        <PaginationLink
+                                                            href={link.url}
+                                                            size={'sm'}
+                                                            isActive={link.active}
+                                                            dangerouslySetInnerHTML={{ __html: link.label }}
+                                                        />
+                                                    </Link>
+                                                )}
                                             </PaginationItem>
                                         ))}
                                     </PaginationContent>
@@ -113,7 +142,11 @@ export default function Gallery() {
                     <form onSubmit={submit} className="space-y-4">
                         <div>
                             <Label>Type</Label>
-                            <Select value={data.type} disabled={processing} onValueChange={(value) => setData('type', value)}>
+                            <Select 
+                                value={data.type} 
+                                disabled={processing} 
+                                onValueChange={(value: 'image' | 'video') => setData('type', value)}
+                            >
                                 <SelectTrigger>
                                     <SelectValue placeholder="Select type" />
                                 </SelectTrigger>
@@ -127,14 +160,14 @@ export default function Gallery() {
                         <div>
                             <Label className="capitalize">{data.type} {videoType}</Label>
                             <Input
-                                type={data.type=='video'?videoType:'file'}
-                                accept={`${data.type}/*`}
+                                type={data.type === 'video' && videoType === 'url' ? 'url' : 'file'}
+                                accept={data.type === 'video' ? 'video/*' : 'image/*'}
                                 disabled={processing}
                                 onChange={(e) => {
-                                    if(e.type =='file'){
-                                        setData('url', e.target.files[0])
-                                    }else{
+                                    if (e.target.type === 'url') {
                                         setData('url', e.target.value)
+                                    } else if (e.target.files && e.target.files[0]) {
+                                        setData('url', e.target.files[0])
                                     }
                                 }}
                                 required
@@ -171,7 +204,17 @@ export default function Gallery() {
                         {data.type == 'video' ? (
                             <div>
                                 <Label className="capitalize">{data.type} Banner (Optional)</Label>
-                                <Input disabled={processing} type="file" onChange={(e) => setData('banner_url', e.target.files[0])} />
+                                <Input 
+                                    disabled={processing} 
+                                    type="file" 
+                                    accept="image/*"
+                                    onChange={(e) => {
+                                        const files = e.target.files;
+                                        if (files && files.length > 0) {
+                                            setData('banner_url', files[0]);
+                                        }
+                                    }} 
+                                />
                             </div>
                         ) : (
                             ''

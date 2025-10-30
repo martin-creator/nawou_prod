@@ -80,10 +80,10 @@ export default function WebHeader() {
     ];
 
     return (
-        <header className="lg:bg-primary/5 border-primary/10 sticky top-0 z-50 border-b bg-white lg:relative">
+        <header className="bg-white/90 border-primary/10 sticky top-0 z-50 border-b backdrop-blur-sm transition-colors">
             <div className="mx-auto flex h-[90px] w-full items-center justify-between px-4 md:max-w-7xl">
                 <NavMain routes={webRoutes} />
-                <div className="flex hidden items-center lg:flex">
+                <div className="hidden items-center lg:flex">
                     <Link as="button" href={route('donate')} prefetch>
                         <Button className="mr-2 h-[42px] cursor-pointer">Donate Now</Button>
                     </Link>
