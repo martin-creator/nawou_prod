@@ -15,14 +15,19 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         try {
-            User::create([
-                'name' => 'Muzoora Barnabas',
-                'email' => 'bmuzoora@gmail.com',
+            User::factory()->create([
+                'name' => 'nawou',
+                'email' => 'nawouug@gmail.com',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]);
         } catch (\Throwable $th) {
-            echo 'That user already exists';
+            // Display the error message
+            echo "Error: " . $th->getMessage() . "\n";
+            
+            // Optionally log the error
+            \Log::error("Database seeding failed: " . $th->getMessage());
         }
     }
+    
 }
