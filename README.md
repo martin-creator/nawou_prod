@@ -9,3 +9,7 @@ php artisan migrate --force
 php artisan storage:link
 
 php artisan serve
+
+
+
+@this works
