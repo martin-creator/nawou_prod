@@ -259,3 +259,7 @@
 /* .group-hover\:animation-pause:hover {
   animation-play-state: paused;
 } */
+.hide-scrollbar {
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+}

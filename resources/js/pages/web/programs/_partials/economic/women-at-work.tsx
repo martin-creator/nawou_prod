@@ -120,7 +120,7 @@ export default function WomenAtWork() {
                 {/* Right Side - Image */}
                 <div className="rounded-none bg-gray-100">
                     <img
-                        src="/images/women.jpg"
+                        src="/images/6.png"
                         alt="Women walking in the fields"
                         className="w-full rounded-none object-cover lg:h-[600px] lg:min-w-[570px]"
                     />
@@ -196,7 +196,7 @@ export default function WomenAtWork() {
                 {/* Right Side - Image */}
                 <div className="rounded-none bg-gray-100">
                     <img
-                        src="/images/women.jpg"
+                        src="/images/7.png"
                         alt="Women walking in the fields"
                         className="w-full rounded-none object-cover lg:h-[600px] lg:min-w-[570px]"
                     />

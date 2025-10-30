@@ -1,6 +1,7 @@
+import { Button } from '@/components/ui/button';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 export default function Page() {
     return (
@@ -34,11 +35,18 @@ export default function Page() {
                 </div>
 
                 <div className="bg-primary/5 mt-15 flex flex-col gap-[16px] rounded-xl py-5 pl-6">
-                    <blockquote className="border-primary flex flex-col gap-[16px] border-l-[8px] py-5 pl-6 pr-3">
+                    <blockquote className="border-primary flex flex-col gap-[16px] border-l-[8px] py-5 pr-3 pl-6">
                         <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">3. Complete Required Documentation</h2>
                         <p className="text-[20px] font-medium text-[#585858]">After approval, you'll need to:</p>
                         <ul className="ml-6 list-outside list-disc space-y-2">
-                            <li className="text-[20px] font-medium text-[#585858]">Fill in the NAWOU membership registration form</li>
+                            <li className="text-[20px] font-medium text-[#585858]">
+                                Fill in the NAWOU membership registration form{' '}
+                                <Link href={route('membership_form')}>
+                                <Button variant={'link'} className="p-0">
+                                    from here
+                                </Button>
+                                </Link>
+                            </li>
                             <li className="text-[20px] font-medium text-[#585858]">Complete the NAWOU membership Profile Form</li>
                             <li className="text-[20px] font-medium text-[#585858]">
                                 Submit a copy of your organization's constitution or other supporting legal documents
@@ -59,17 +67,28 @@ export default function Page() {
 
                 <div className="bg-primary/5 mt-15 flex flex-col gap-[16px] rounded-xl py-5 pl-6">
                     <blockquote className="border-primary flex flex-col gap-[16px] border-l-[8px] py-5 pl-6">
-                        <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">4. Pay Membership Fees & Receive Certificate</h2>
+                        <h2 className="text-secondary scroll-m-20 text-[30px] font-semibold tracking-tight">
+                            4. Pay Membership Fees & Receive Certificate
+                        </h2>
                         <p className="text-[20px] font-medium text-[#585858]">
-                        Pay the membership fee of UGX 200,000 if your organization is a local or national:
+                            Pay the membership fee of UGX 200,000 if your organization is a local or national:
                         </p>
                         <ul className="ml-6 list-outside list-disc space-y-2">
                             <li className="text-[20px] font-medium text-[#585858]">Faith-Based Organization (FBO)</li>
                             <li className="text-[20px] font-medium text-[#585858]">Non-Governmental Organization (NGO)</li>
                             <li className="text-[20px] font-medium text-[#585858]">Professional body</li>
                         </ul>
-                        <p className="text-[20px] font-medium text-[#585858]">After payment, a Membership Certificate will be issued by the Secretariat.</p>
+                        <p className="text-[20px] font-medium text-[#585858]">
+                            After payment, a Membership Certificate will be issued by the Secretariat.
+                        </p>
                     </blockquote>
+                </div>
+
+                <div className="mt-10 text-[20px] font-medium text-[#585858]">
+                    Ready to apply, fill the{' '}
+                    <Link href={route('membership_form')}>
+                        <Button>Membership Form</Button>
+                    </Link>
                 </div>
             </section>
         </WebLayout>

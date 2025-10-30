@@ -26,16 +26,20 @@ export default function WebHeader() {
                     route: '/programs/economic-empowerment',
                 },
                 {
-                    title: 'Advocacy and Leadership',
-                    route: '/programs/advocacy-leadership',
+                    title: 'Governance and Leadership',
+                    route: '/programs/governance-leadership',
                 },
                 {
-                    title: 'Health and Wellbeing',
-                    route: '/programs/health-wellbeing',
+                    title: 'Handmade Social Enterprise',
+                    route: '/programs/handmade-social-enterprise',
                 },
                 {
-                    title: 'Education and Skill Training',
-                    route: '/programs/education-skills',
+                    title: 'Institutional Strengthening and Partnership',
+                    route: '/programs/institutional-strengthening',
+                },
+                {
+                    title: 'Gender, Social and Climate Justice',
+                    route: '/programs/gender-social-climate-justice',
                 },
             ],
         },

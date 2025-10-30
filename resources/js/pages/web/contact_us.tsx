@@ -50,11 +50,11 @@ export default function contact_us() {
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(route('contact'), {
-            onSuccess: () =>
+            onSuccess: () =>{                
                 toast.success(`Message Sent`, {
                     description: 'Thank you for taking the time to contact us. Your message has been received.',
                     closeButton: true,
-                }),
+                })},
             onError: (errors) => {
                 for (const key in errors) {
                     toast.error(`${key} error`, {

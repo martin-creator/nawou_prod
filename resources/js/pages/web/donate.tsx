@@ -24,7 +24,7 @@ export default function donate() {
 
                 <div className="mx-auto w-full">
                     <div className="bg-secondary/5 mt-[40px] lg:h-[540px] w-full cursor-pointer">
-                        <img src="/images/women.jpg" className="max-h-[540px] w-full rounded-none object-cover hover:opacity-90" alt="" />
+                        <img src="/images/2.jpg" className="max-h-[540px] w-full rounded-none object-cover hover:opacity-90" alt="" />
                     </div>
                 </div>
             </section>
@@ -46,7 +46,10 @@ export default function donate() {
             </section>
 
             <Testimonies subtitle='' title='Impact' />
-            <AnnualReport className='bg-white' subtitle='' image={true} title='Annual Report' />
+            <section className="bg-white mt-15 px-[10px] py-5 lg:px-[104px] lg:py-5">
+
+            <AnnualReport image={false} title='Annual Report' />
+            </section>
             <FAQs  />
         </WebLayout>
     );

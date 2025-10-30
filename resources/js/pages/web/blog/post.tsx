@@ -1,11 +1,25 @@
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import BlogEventListItem from '@/components/web/blog-event-list-item';
 import WebLayout from '@/layouts/web/web-layout';
 import { Head, usePage } from '@inertiajs/react';
+import { Check } from 'lucide-react';
+import { useState } from 'react';
 
 const PostDetails = () => {
     const { post, related } = usePage().props;
 
-
+    const [copied, setCopied] = useState(false);
+    const url = route('news_or_events_details', { type: post?.type, slug: post?.slug });
+    const copyToClipboard = async () => {
+        try {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch (err) {
+            console.error('Failed to copy text: ', err);
+        }
+    };
 
     return (
         <WebLayout>
@@ -18,7 +32,7 @@ const PostDetails = () => {
                 <meta property="og:description" content={post?.description?.substring(0, 160) || 'Default description'} />
                 <meta property="og:image" content={post?.image || '/default-image.jpg'} />
                 <meta property="og:type" content="article" />
-                <meta property="og:url" content={route('news_or_events_details',{type:post?.type,slug:post?.slug})} />
+                <meta property="og:url" content={route('news_or_events_details', { type: post?.type, slug: post?.slug })} />
 
                 {/* Twitter Cards */}
                 <meta name="twitter:card" content="summary_large_image" />
@@ -42,35 +56,15 @@ const PostDetails = () => {
                         <div className="whitespace-pre-line">
                             <p className="text-[18px] text-[#585858] lg:text-[20px]">{post?.description}</p>
                         </div>
-                        <div className="mt-[40px] flex flex-col items-center gap-4">
-                            <h3 className="text-secondary text-[24px]">Share</h3>
-                            <div className="flex space-x-4">
-                                <a
-                                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-primary text-gray-600"
-                                >
-                                    <img src="/images/facebook.png" className="w-6" />
-                                </a>
 
-                                <a
-                                    href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-primary text-gray-600"
-                                >
-                                    <img src="/images/linkedin.png" className="w-6" />
-                                </a>
-
-                                <a
-                                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(route('news_or_events_details',{type:post?.type,slug:post?.slug}))}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="hover:text-primary text-gray-600"
-                                >
-                                    <img src="/images/x-twitter.png" className="w-6" />
-                                </a>
+                        <div className="rounded-lg bg-primary/10 p-6 mt-[40px]">
+                            <h2 className="mb-4 text-xl font-semibold">Share</h2>
+                            <div className="flex flex-col gap-2 sm:flex-row bg-white p-3 rounded-lg">
+                                <Input readonly className="flex-1 overflow-hidden rounded-md border-0 shadow-none bg-white p-3 overflow-ellipsis text-gray-700" value={url} />
+                                <Button onClick={copyToClipboard} className="bg-primary whitespace-nowrap text-white hover:bg-primary-700">
+                                    {copied ? <Check className="mr-1 h-4 w-4" /> : null}
+                                    {copied ? 'Copied' : 'Copy Link'}
+                                </Button>
                             </div>
                         </div>
                         {related?.length ? (

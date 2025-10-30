@@ -39,6 +39,18 @@ export default function WebFooter() {
             title: 'Whistleblower',
             route: '/contact-us/whistleblower',
         },
+        {
+            title: 'Partnership Form',
+            route: '/forms/partnership',
+        },
+        {
+            title: 'Membership Form',
+            route: '/forms/membership',
+        },
+        {
+            title: 'Volunteer Form',
+            route: '/forms/volunteer',
+        },
     ];
 
     const { data, setData, post, processing, errors, reset } = useForm({

@@ -1,6 +1,7 @@
+import { Button } from '@/components/ui/button';
 import { TitleBanner } from '@/components/web/title-banner';
 import WebLayout from '@/layouts/web/web-layout';
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 export default function Page() {
     return (
@@ -43,6 +44,13 @@ export default function Page() {
                         <li className="text-[20px] font-medium text-[#585858]">Join a strong network of local and international change agents.</li>
                     </ul>
                 </blockquote>
+
+                <div className="mt-10 text-[20px] font-medium text-[#585858]">
+                    Ready to apply, fill the{" "}
+                    <Link href={route('partner_form')}>
+                        <Button>Partnership Form</Button>
+                    </Link>
+                </div>
             </section>
         </WebLayout>
     );

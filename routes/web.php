@@ -19,6 +19,7 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/programs/advocacy-leadership', 'advocacy_leadership')->name('programs.advocacy');
     Route::get('/programs/health-wellbeing', 'health_wellbeing')->name('programs.health');
     Route::get('/programs/education-skills', 'education_skills')->name('programs.education');
+    Route::get('/programs/{slug}', 'program_details')->name('programs.program');
 
     Route::get('/news-and-events', 'news_and_events')->name('news_and_events');
     Route::get('/news-and-events/{type}/{slug}', 'news_or_events_details')->name('news_or_events_details');
@@ -33,8 +34,15 @@ Route::controller(WebController::class)->group(function () {
 
     Route::get('/donate', 'donate')->name('donate');
     Route::get('/shop', 'shop')->name('shop');
-});
 
+    // forms
+    Route::get('/forms/membership', 'membership_form')->name('membership_form');
+    Route::post('/forms/membership', 'membership_form_save')->name('membership_form.save');
+    Route::get('/forms/volunteer', 'volunteer_form')->name('volunteer_form');
+    Route::post('/forms/volunteer', 'volunteer_form_save')->name('volunteer_form.save');
+    Route::get('/forms/partnership', 'partner_form')->name('partner_form');
+    Route::post('/forms/partnership', 'partner_form_save')->name('partner_form.save');
+});
 // Career routes
 Route::get('/careers', [CareerController::class, 'index'])->name('careers.all');
 Route::get('/careers/{id}', [CareerController::class, 'show'])->name('careers.details');
@@ -112,12 +120,6 @@ Route::prefix('panel')->group(function () {
             Route::match(['get', 'post', 'delete', 'patch'], '/about/story-video', 'story_video')->name('story_video');
             Route::post('/about/story-video/{id}', 'story_video_update')->name('story_video.update');
 
-            // Notification Banner Routes
-            Route::get('/notification-bar', [NotificationBannerController::class, 'index'])->name('notifications');
-            Route::post('/notification-bar', [NotificationBannerController::class, 'store'])->name('notifications.store');
-            Route::put('/notification-bar/{notification}', [NotificationBannerController::class, 'update'])->name('notifications.update');
-            Route::delete('/notification-bar/{notification}', [NotificationBannerController::class, 'destroy'])->name('notifications.destroy');
-            Route::put('/notification-bar/{notification}/toggle', [NotificationBannerController::class, 'toggle'])->name('notifications.toggle');
         });
     });
 
