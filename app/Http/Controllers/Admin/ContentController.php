@@ -37,6 +37,12 @@ class ContentController extends Controller
 
         return Inertia::render('admin/panel', [
             'newsletters' => $newsletters,
+            'whistle' => $whistle,
+            'contact' => $contact,
+            'manuals' => $manuals,
+            'events' => $events,
+            'teams_' => $teams,
+            'reports_' => $reports,
             'whistle'     => $whistle,
             'contact'     => $contact,
             'manuals'     => $manuals,
@@ -585,6 +591,125 @@ class ContentController extends Controller
         StoryVideo::find($id)->update($validated);
 
         return redirect()->back()->with('success', 'Story video has been updated successfully');
+    }
+
+    // manageCareers
+    public function manageCareers(Request $request)
+    {
+        // Handle CREATE (POST)
+        if ($request->isMethod('post')) {
+            $validated = $request->validate([
+                'title'           => 'required|string',
+                'description'     => 'required|string',
+                'requirements'    => 'required|string',
+                'how_to_apply'    => 'required|string',
+                'attachment_file' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+                'thumbnail_image' => 'nullable|file|mimes:jpeg,png,jpg|max:2048',
+                'status'          => 'required|in:active,inactive',
+                'deadline'        => 'required|date',
+            ]);
+
+            // Handle file uploads
+            if ($request->hasFile('attachment_file')) {
+                $validated['attachment_file'] = $request->file('attachment_file')->store('careers/attachments', 'public');
+            }
+
+            if ($request->hasFile('thumbnail_image')) {
+                $validated['thumbnail_image'] = $request->file('thumbnail_image')->store('careers/thumbnails', 'public');
+            }
+
+            Career::create($validated);
+
+            return back()->with('success', 'Career opportunity has been added successfully.');
+        }
+
+        // Handle DELETE
+        if ($request->isMethod('delete')) {
+            $id = $request->input('id');
+            $career = Career::findOrFail($id);
+
+            // Delete associated files if exist
+            if ($career->attachment_file && Storage::disk('public')->exists($career->attachment_file)) {
+                Storage::disk('public')->delete($career->attachment_file);
+            }
+            if ($career->thumbnail_image && Storage::disk('public')->exists($career->thumbnail_image)) {
+                Storage::disk('public')->delete($career->thumbnail_image);
+            }
+
+            $career->delete();
+
+            return back()->with('success', 'Career opportunity has been deleted successfully.');
+        }
+
+        // Handle UPDATE (PATCH)
+        if ($request->isMethod('patch')) {
+            $id = $request->input('id');
+            $career = Career::findOrFail($id);
+
+            $validated = $request->validate([
+                'title'           => 'required|string',
+                'description'     => 'required|string',
+                'requirements'    => 'required|string',
+                'how_to_apply'    => 'required|string',
+                'attachment_file' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+                'thumbnail_image' => 'nullable|file|mimes:jpeg,png,jpg|max:2048',
+                'status'          => 'required|in:active,inactive',
+                'deadline'        => 'required|date',
+            ]);
+
+            // Handle new file uploads
+            if ($request->hasFile('attachment_file')) {
+                if ($career->attachment_file && Storage::disk('public')->exists($career->attachment_file)) {
+                    Storage::disk('public')->delete($career->attachment_file);
+                }
+                $validated['attachment_file'] = $request->file('attachment_file')->store('careers/attachments', 'public');
+            }
+
+            if ($request->hasFile('thumbnail_image')) {
+                if ($career->thumbnail_image && Storage::disk('public')->exists($career->thumbnail_image)) {
+                    Storage::disk('public')->delete($career->thumbnail_image);
+                }
+                $validated['thumbnail_image'] = $request->file('thumbnail_image')->store('careers/thumbnails', 'public');
+            }
+
+            $career->update($validated);
+
+            return back()->with('success', 'Career opportunity has been updated successfully.');
+        }
+
+        // Handle GET (default)
+        $careers = Inertia::defer(fn() => Career::latest()->get());
+
+        return Inertia::render('admin/careers', [
+            'careers' => $careers,
+        ]);
+    }
+    // form_submissions
+    public function form_submissions(Request $request)
+    {
+        $voluteers   = Inertia::defer(fn() => Volunteers::latest()->get());
+        $partners    = Inertia::defer(fn() => Partnerships::latest()->get());
+        $memberships = Inertia::defer(fn() => Memberships::latest()->get());
+        return Inertia::render('admin/submissions',
+            [
+                'volunteers'  => $voluteers,
+                'partners'    => $partners,
+                'memberships' => $memberships,
+            ]
+        );
+    }
+
+    // form_submission_destroy
+    public function form_submission_destroy(Request $request, $type, $id)
+    {
+        // delete from database
+        if ($type == 'volunteers') {
+            Volunteers::destroy($id);
+        } elseif ($type == 'partnerships') {
+            Partnerships::destroy($id);
+        } elseif ($type == 'memberships') {
+            Memberships::destroy($id);
+        }
     }
 
 }

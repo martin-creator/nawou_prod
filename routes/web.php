@@ -35,6 +35,20 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/donate', 'donate')->name('donate');
     Route::get('/shop', 'shop')->name('shop');
 
+    // Career routes
+    Route::get('/careers', [CareerController::class, 'index'])->name('careers.all');
+    Route::get('/careers/{id}', [CareerController::class, 'show'])->name('careers.details');
+
+    // Cart routes
+    Route::prefix('cart')->name('cart.')->group(function () {
+        Route::get('/', [CartController::class, 'index'])->name('index');
+        Route::post('/add', [CartController::class, 'addItem'])->name('add');
+        Route::post('/items/{cartItem}', [CartController::class, 'updateQuantity'])->name('update');
+        Route::delete('/items/{cartItem}', [CartController::class, 'removeItem'])->name('remove');
+        Route::post('/clear', [CartController::class, 'clear'])->name('clear');
+        Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout');
+    });
+
     // forms
     Route::get('/forms/membership', 'membership_form')->name('membership_form');
     Route::post('/forms/membership', 'membership_form_save')->name('membership_form.save');
@@ -43,20 +57,6 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/forms/partnership', 'partner_form')->name('partner_form');
     Route::post('/forms/partnership', 'partner_form_save')->name('partner_form.save');
 });
-// Career routes
-Route::get('/careers', [CareerController::class, 'index'])->name('careers.all');
-Route::get('/careers/{id}', [CareerController::class, 'show'])->name('careers.details');
-
-// Cart routes
-Route::prefix('cart')->name('cart.')->group(function () {
-    Route::get('/', [CartController::class, 'index'])->name('index');
-    Route::post('/add', [CartController::class, 'addItem'])->name('add');
-    Route::post('/items/{cartItem}', [CartController::class, 'updateQuantity'])->name('update');
-    Route::delete('/items/{cartItem}', [CartController::class, 'removeItem'])->name('remove');
-    Route::post('/clear', [CartController::class, 'clear'])->name('clear');
-    Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout');
-});
-
 
 // Admin routes
 Route::prefix('panel')->group(function () {
@@ -120,6 +120,15 @@ Route::prefix('panel')->group(function () {
             Route::match(['get', 'post', 'delete', 'patch'], '/about/story-video', 'story_video')->name('story_video');
             Route::post('/about/story-video/{id}', 'story_video_update')->name('story_video.update');
 
+            // Notification Banner Routes
+            Route::get('/notification-bar', [NotificationBannerController::class, 'index'])->name('notifications');
+            Route::post('/notification-bar', [NotificationBannerController::class, 'store'])->name('notifications.store');
+            Route::put('/notification-bar/{notification}', [NotificationBannerController::class, 'update'])->name('notifications.update');
+            Route::delete('/notification-bar/{notification}', [NotificationBannerController::class, 'destroy'])->name('notifications.destroy');
+            Route::put('/notification-bar/{notification}/toggle', [NotificationBannerController::class, 'toggle'])->name('notifications.toggle');
+            // form submissions
+            Route::get('/submissions', 'form_submissions')->name('form_submissions');
+            Route::delete('/submissions/{type}/{id}', 'form_submission_destroy')->name('form_submission_destroy');
         });
     });
 
