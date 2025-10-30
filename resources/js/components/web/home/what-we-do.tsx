@@ -13,38 +13,53 @@ export default function WhatWeDo() {
             url: '/programs/economic-empowerment',
         },
         {
-            title: 'Advocacy and Leadership',
+            title: 'Governance and Leadership',
             description:
-                'The Advocacy & Leadership program aims to strengthen women’s and youth’s participation in decision-making processes, governance, and civic education. Through initiatives like the Democratic Accountability Project, NAWOU enhances civic education, providing women with the knowledge and tools necessary for effective participation in governance.',
+                'Governance & Leadership is one of the main specific objectives of NAWOU. The umbrella organization aims to strengthen women’s engagement for government accountability, strengthen women participation and representation, and improve access to information and civic education.',
             icon: '/images/PoliticalPublicSpeaking.png',
             url: '/programs/advocacy-leadership',
         },
         {
-            title: 'Health and Well-being',
+            title: 'Gender, Social and Climate Justice',
             description:
-                'The Health and Well-being program promotes access to quality healthcare, mental health support, and wellness programs for women and girls. By enhancing access to these essential services, NAWOU ensures that women and girls can lead healthy and fulfilling lives, contributing positively to their communities.',
+                'NAWOU’s Gender, Social and Climate Justice Program tackles issues to do with gender-based violence including violence against women and girls, Female Genital Mutilation/ Cutting (FGM/C), Child Early and Forced Marriages (CEFM) and education.',
             icon: '/images/Hospital.png',
             url: '/programs/health-wellbeing',
         },
         {
-            title: 'Education and Skills Training',
+            title: 'Institutional Strengthening and Partnership',
             description:
-                'NAWOU’s Education and Skills Training program is dedicated to enhancing access to education and vocational training for women and girls in Uganda. This initiative aims to equip participants with the necessary skills and knowledge to achieve financial independence and actively participate in their communities.',
+                'NAWOU, as an umbrella organization for women-led and women-focused organizations, strengthens civil society organizations, member institutions and district networks through mobilization, coordination and capacity building.',
+            icon: '/images/Hospital.png',
+            url: '/programs/health-wellbeing',
+        },
+        {
+            title: 'HandMade Social Enterprise',
+            description:
+                'NAWOU, as an umbrella organization for women-led and women-focused organizations, strengthens civil society organizations, member institutions and district networks through mobilization, coordination and capacity building.',
             icon: '/images/EmployeeTraining.png',
             url: '/programs/education-skills',
+            featured: true,
         },
     ];
 
+    // Check if we have an odd number of items
+    const isOddCount = programs.length % 2 !== 0;
+
+    // If odd, separate the last item
+    const gridItems = isOddCount ? programs.slice(0, -1) : programs;
+    const lastItem = isOddCount ? programs[programs.length - 1] : null;
+
     return (
         <section className="bg-primary/5 mt-20 flex w-full px-5">
-            <div className="items-center justify-center gap-10 lg:px-5 py-15 lg:py-25 lg:px-20">
+            <div className="items-center justify-center gap-10 py-15 lg:px-5 lg:px-20 lg:py-25">
                 <div>
                     <span className="bg-secondary/5 text-md text-secondary rounded-2xl px-4 py-3 font-medium uppercase">What We Do</span>
                     <h2 className="text-secondary mt-4 text-4xl font-bold">Programs and Initiatives</h2>
                 </div>
 
                 <div className="mt-8 grid w-full gap-6 md:grid-cols-2">
-                    {programs.map((program, index) => (
+                    {gridItems.map((program, index) => (
                         <Card key={index} className="w-full border-0 shadow-none">
                             <CardContent className="space-y-4 px-6 py-0">
                                 <img src={program.icon} className="h-[64px] w-[64px]" />
@@ -64,6 +79,28 @@ export default function WhatWeDo() {
                         </Card>
                     ))}
                 </div>
+                {/* Last item centered if odd count */}
+                {lastItem && (
+                    <div className="mx-auto mt-8 max-w-xl">
+                        <Card className="w-full border-0 shadow-none">
+                            <CardContent className="space-y-4 px-6 py-0">
+                                <img src={lastItem.icon} className="h-[64px] w-[64px]" />
+                                <div className="flex items-center space-x-3">
+                                    <h3 className="text-secondary text-2xl font-semibold">{lastItem.title}</h3>
+                                </div>
+                                <p className="text-[16px] text-gray-600">{lastItem.description}</p>
+                                <Link href={lastItem.url} preserveScroll preserveState prefetch="hover">
+                                    <Button
+                                        variant="link"
+                                        className="text-primary flex cursor-pointer items-center space-x-1 p-0 hover:animate-pulse hover:no-underline"
+                                    >
+                                        <span>Learn more</span> <ArrowRight />
+                                    </Button>
+                                </Link>
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
             </div>
         </section>
     );

@@ -19,7 +19,7 @@ export default function Testimonies({ title = 'Testimonials', subtitle = 'What T
     const { url } = usePage();
 
     return (
-        <section className="bg-secondary/5 w-full items-center py-15 lg:py-25">
+        <section className="bg-secondary/5 w-full items-center py-10 lg:py-20">
             <div className="w-full px-5 lg:px-20">
                 <div className={simple ? 'py-0' : 'py-5'}>
                     {subtitle && (

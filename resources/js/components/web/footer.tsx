@@ -35,6 +35,18 @@ export default function WebFooter() {
             title: 'Whistleblower',
             route: '/contact-us/whistleblower',
         },
+        {
+            title: 'Partnership Form',
+            route: '/forms/partnership',
+        },
+        {
+            title: 'Membership Form',
+            route: '/forms/membership',
+        },
+        {
+            title: 'Volunteer Form',
+            route: '/forms/volunteer',
+        },
     ];
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -117,7 +129,7 @@ export default function WebFooter() {
 
                     {/* Middle Section - Links */}
                     <div className="pt-8 lg:pt-0">
-                        <h3 className="mb-2 text-lg font-semibold">Links</h3>
+                        <h3 className="mb-2 text-lg font-semibold">Quick Links</h3>
                         <ul className="space-y-2">
                             {footerRoutes.map((item, ind) => (
                                 <li key={ind}>

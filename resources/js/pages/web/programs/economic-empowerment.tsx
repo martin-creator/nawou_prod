@@ -30,15 +30,9 @@ export default function ProgramPage() {
                     <TabsTrigger value="women_at_work" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
                         Women at Work
                     </TabsTrigger>
-                    <TabsTrigger value="handmade" className={`min-h-[42px] w-full cursor-pointer text-xl`}>
-                        HandMade Social Enterprise
-                    </TabsTrigger>
                 </TabsList>
                 <TabsContent value="women_at_work">
                     <WomenAtWork />
-                </TabsContent>
-                <TabsContent value="handmade">
-                    <HandMade />
                 </TabsContent>
             </Tabs>
         </WebLayout>

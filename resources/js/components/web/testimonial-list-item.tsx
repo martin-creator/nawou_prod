@@ -17,7 +17,7 @@ const TestimonialListLtem = ({ testimony }: TestinonyType) => {
                 <blockquote className="text-lg text-gray-600">"{testimony.message}"</blockquote>
             </CardContent>
             <CardFooter className="flex items-center space-x-3">
-                <img src={testimony.person_avatar} className="h-[64px] w-[64px] rounded-full object-cover" />
+                <img src={testimony.person_avatar} className="h-[64px] w-[64px] rounded-xl object-cover" />
                 <div>
                     <h3 className="text-secondary text-md m-0 font-semibold">{testimony.person_name}</h3>
                     <p className="m-0 text-sm text-gray-600">{testimony.person_title}</p>
