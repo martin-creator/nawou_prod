@@ -12,6 +12,10 @@ export default function WebFooter() {
     const page = usePage();
     const footerRoutes = [
         {
+            title: 'Careers',
+            route: '/careers',
+        },
+         {
             title: 'About',
             route: '/about',
         },
@@ -117,7 +121,7 @@ export default function WebFooter() {
 
                     {/* Middle Section - Links */}
                     <div className="pt-8 lg:pt-0">
-                        <h3 className="mb-2 text-lg font-semibold">Links</h3>
+                        <h3 className="mb-2 text-lg font-semibold">Quick Links</h3>
                         <ul className="space-y-2">
                             {footerRoutes.map((item, ind) => (
                                 <li key={ind}>

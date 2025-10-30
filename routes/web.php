@@ -1,8 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\NotificationBannerController;
 use App\Http\Controllers\MaintenanceController;
 use App\Http\Controllers\Web\WebController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CareerController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\CartController;
 use Illuminate\Support\Facades\Route;
 
 // Website routes
@@ -30,21 +35,62 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/shop', 'shop')->name('shop');
 });
 
+// Career routes
+Route::get('/careers', [CareerController::class, 'index'])->name('careers.all');
+Route::get('/careers/{id}', [CareerController::class, 'show'])->name('careers.details');
+
+// Cart routes
+Route::prefix('cart')->name('cart.')->group(function () {
+    Route::get('/', [CartController::class, 'index'])->name('index');
+    Route::post('/add', [CartController::class, 'addItem'])->name('add');
+    Route::post('/items/{cartItem}', [CartController::class, 'updateQuantity'])->name('update');
+    Route::delete('/items/{cartItem}', [CartController::class, 'removeItem'])->name('remove');
+    Route::post('/clear', [CartController::class, 'clear'])->name('clear');
+    Route::post('/checkout', [CartController::class, 'checkout'])->name('checkout');
+});
+
 
 // Admin routes
 Route::prefix('panel')->group(function () {
 
     Route::controller(ContentController::class)->group(function () {
         // newsletters
-        Route::match(['get', 'post','delete'], '/newsletter', 'newsletters')->name('newsletters');
+        Route::match(['get', 'post', 'delete'], '/newsletter', 'newsletters')->name('newsletters');
         // whistlblower
-        Route::match(['get', 'post','delete'], '/whistleblowing', 'whistleblower')->name('whistleblowers');
+        Route::match(['get', 'post', 'delete'], '/whistleblowing', 'whistleblower')->name('whistleblowers');
         // contact
-        Route::match(['get', 'post','delete'], '/contact', 'contact')->name('contact');
+        Route::match(['get', 'post', 'delete'], '/contact', 'contact')->name('contact');
 
-    // need auth
-    Route::middleware(['auth', 'verified'])->group(function () {
+        // need auth
+        Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/', 'dashboard')->name('dashboard');
+            // Products
+            Route::controller(ProductController::class)->group(function () {
+                // list products
+                Route::get('/products', 'index')->name('products.index');
+                // add product
+                Route::post('/products', 'store')->name('products.store');
+                // edit product
+                Route::post('/products/{id}', 'update')->name('products.update');
+                // delete product
+                Route::delete('/products/{id}', 'destroy')->name('products.destroy');
+            });
+
+            // Orders
+            Route::controller(OrderController::class)->group(function () {
+                // list orders
+                Route::get('/orders', 'index')->name('orders.index');
+                // view order
+                Route::get('/orders/{id}', 'show')->name('orders.show');
+                // update order status
+                Route::post('/orders/{id}/status', 'updateStatus')->name('orders.updateStatus');
+                // delete order
+                Route::delete('/orders/{id}', 'destroy')->name('orders.destroy');
+            });
+
+            // careers
+            Route::match(['get', 'post', 'delete', 'patch'], '/careers', 'manageCareers')->name('careers');
+
             // gallery (photos and videos)
             Route::match(['get', 'post', 'delete', 'patch'], '/gallery', 'gallery')->name('gallery');
             // training manuals
@@ -66,6 +112,12 @@ Route::prefix('panel')->group(function () {
             Route::match(['get', 'post', 'delete', 'patch'], '/about/story-video', 'story_video')->name('story_video');
             Route::post('/about/story-video/{id}', 'story_video_update')->name('story_video.update');
 
+            // Notification Banner Routes
+            Route::get('/notification-bar', [NotificationBannerController::class, 'index'])->name('notifications');
+            Route::post('/notification-bar', [NotificationBannerController::class, 'store'])->name('notifications.store');
+            Route::put('/notification-bar/{notification}', [NotificationBannerController::class, 'update'])->name('notifications.update');
+            Route::delete('/notification-bar/{notification}', [NotificationBannerController::class, 'destroy'])->name('notifications.destroy');
+            Route::put('/notification-bar/{notification}/toggle', [NotificationBannerController::class, 'toggle'])->name('notifications.toggle');
         });
     });
 
@@ -75,6 +127,5 @@ Route::prefix('panel')->group(function () {
     require __DIR__ . '/settings.php';
 });
 
+
 require __DIR__ . '/auth.php';
-
-

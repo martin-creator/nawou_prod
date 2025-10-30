@@ -8,7 +8,7 @@ type Props = {
 
 export const TitleBanner = ({ title, hasImage,rightElement }: Props) => {
     return (
-        <div className="relative flex lg:h-[300px] h-[150px] mb-5 items-center justify-center bg-primary p-x-5">
+        <div className="relative flex lg:h-[200px] h-[150px] mb-5 items-center justify-center bg-primary p-x-5">
             {hasImage && (
                 <div
                     className="absolute inset-0 bg-[url(/images/contact.jpg)] bg-cover bg-center bg-no-repeat"

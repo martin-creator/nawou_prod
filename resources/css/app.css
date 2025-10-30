@@ -242,3 +242,20 @@
 .swiper-pagination {
     margin-top: 10px !important;
 }
+
+@keyframes slide-left-infinite {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-slide-left-infinite {
+  animation: slide-left-infinite 25s linear infinite;
+}
+
+/* .group-hover\:animation-pause:hover {
+  animation-play-state: paused;
+} */

@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, MessagesSquareIcon, Rss, Speech, UserSquareIcon } from 'lucide-react';
+import { BookOpen, BookOpenText, FileStack, FileText, Folder, Globe, Grid, Images, LayoutGrid, MessagesSquareIcon, Rss, Speech, UserSquareIcon, LucidePackage2, ShoppingBag, Briefcase, AlertCircleIcon } from 'lucide-react';
 import AppLogo from './app-logo';
 
 const mainNavItems: NavItem[] = [
@@ -14,9 +14,24 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     {
+        title: 'Products',
+        url: '/panel/products',
+        icon: LucidePackage2,
+    },
+    {
+        title: 'Orders',
+        url: '/panel/orders',
+        icon: ShoppingBag,
+    },
+    {
         title: 'News & Events',
         url: '/panel/news-and-events',
         icon: Rss,
+    },
+    {
+        title: 'Careers',
+        url: '/panel/careers',
+        icon: Briefcase,
     },
     {
         title: 'About Us', // Team, Video link, FaQs, Testimonials
@@ -53,6 +68,11 @@ const mainNavItems: NavItem[] = [
         url: '/panel/newsletter',
         icon: UserSquareIcon,
     },
+    {
+        title: 'Notification Bar',
+        url: '/panel/notification-bar',
+        icon: AlertCircleIcon,
+    },
 ];
 
 const footerNavItems: NavItem[] = [
@@ -65,7 +85,7 @@ const footerNavItems: NavItem[] = [
 
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="offcanvas" variant="floating">
+        <Sidebar collapsible="offcanvas" variant="floating" className='z-13'>
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>

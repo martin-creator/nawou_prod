@@ -29,7 +29,7 @@ export default function home() {
                 <AnnualReport image={false} />
             </section>
 
-            <OurPartners />
+            <OurPartners showMembers={false} />
 
             <OurProducts />
 

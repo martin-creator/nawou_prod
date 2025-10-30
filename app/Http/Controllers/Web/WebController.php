@@ -194,6 +194,7 @@ class WebController extends Controller
      */
     public function shop()
     {
-        return Inertia::render('web/shop');
+        // return Inertia::render('web/shop');
+        return redirect()->route('cart.index');
     }
 }

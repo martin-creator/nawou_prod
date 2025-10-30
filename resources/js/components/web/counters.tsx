@@ -1,8 +1,8 @@
 export default function Counters() {
     const stats = [
-      { value: "10,000+", label: "women empowered annually" },
-      { value: "23+", label: "years advocating for women's rights" },
-      { value: "500+", label: "financial literacy training sessions" },
+      { value: "100,000", label: "Women Empowered" },
+      { value: "35+", label: "Years advocating for women's rights" },
+      { value: "100", label: "Member organizations (50 NGOs & 50 District Networks)" },
     ];
 
     return (
@@ -10,7 +10,7 @@ export default function Counters() {
         {stats.map((stat, index) => (
           <div
             key={index}
-            className="w-full sm:w-[340px] bg-secondary/5 shadow-md rounded-[20px] flex flex-col justify-center items-center text-center px-6 py-5"
+            className="w-full h-full sm:w-[340px] bg-secondary/5 shadow-md rounded-[20px] flex flex-col justify-center items-center text-center px-6 py-5"
           >
             <h2 className="text-5xl sm:text-6xl font-semibold text-secondary">
               {stat.value}

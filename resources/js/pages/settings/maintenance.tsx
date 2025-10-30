@@ -1,27 +1,27 @@
-import { Head, useForm, usePage } from "@inertiajs/react";
-import HeadingSmall from "@/components/heading-small";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import AppLayout from "@/layouts/app-layout";
-import SettingsLayout from "@/layouts/settings/layout";
+import HeadingSmall from '@/components/heading-small';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import AppLayout from '@/layouts/app-layout';
+import SettingsLayout from '@/layouts/settings/layout';
+import { Head, useForm, usePage } from '@inertiajs/react';
 
 const breadcrumbs = [
     {
-        title: "Maintenance Mode",
-        href: "/panel/settings/maintenance",
+        title: 'Maintenance Mode',
+        href: '/panel/settings/maintenance',
     },
 ];
 
 export default function Maintenance() {
-    const { isMaintenance } = usePage().props;    
-    
-    const { data, setData, post, processing } = useForm({
-        checked: isMaintenance
-    });    
+    const { isMaintenance } = usePage().props;
 
-    const toggleMaintenance = (checked:boolean) => {
-        post(route('maintenance.toggle',{value:`${checked}`}), {
-            preserveScroll: true,
+    const { data, setData, post, processing } = useForm({
+        checked: isMaintenance,
+    });
+
+    const toggleMaintenance = (checked: boolean) => {
+        post(route('maintenance.toggle', { value: checked ? true : false }), {
+            preserveScroll: true
         });
     };
 
@@ -41,7 +41,7 @@ export default function Maintenance() {
                             disabled={processing} // Prevent multiple requests
                         />
                         <Label htmlFor="maintenance-mode" className="cursor-pointer">
-                            {isMaintenance ? "Enabled" : "Disabled"}
+                            {isMaintenance ? 'Enabled' : 'Disabled'}
                         </Label>
                     </div>
                 </div>

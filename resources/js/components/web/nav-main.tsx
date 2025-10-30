@@ -17,20 +17,47 @@ const activeItemStyles = 'font-medium text-primary hover:bg-primary/5 hover:text
 
 export default function NavMain({ routes }: routeTypes) {
     const page = usePage();
+    const { cartItemCount = 0 } = usePage().props as { cartItemCount: number };
     return (
         <>
             <>
                 <div className="w-full lg:hidden">
                     <Sheet>
                         <div className="flex w-full items-center justify-between">
-                            <Link href={route('home')}>
-                                <AppLogoIcon className="h-15 w-20" />
-                            </Link>
-                            <SheetTrigger asChild className="w-full">
-                                <Button variant="outline" size="icon" className="mr-0 h-[42px] w-[42px]">
-                                    <Menu className="text-primary size-6" />
-                                </Button>
-                            </SheetTrigger>
+                            <div className="flex  items-center space-x-4">
+                                <SheetTrigger asChild className="w-full">
+                                    <Button variant="outline" size="icon" className="mr-0 h-[42px] w-[42px]">
+                                        <Menu className="text-primary size-7" />
+                                    </Button>
+                                </SheetTrigger>
+                                <Link href={route('home')}>
+                                    <AppLogoIcon className="h-15 w-20 rounded-xl" />
+                                </Link>
+                            </div>
+                                <Link href={route('cart.index')} className="group relative">
+                                    <Button variant="outline" className="group-hover:bg-primary/10 h-[42px] cursor-pointer transition-colors">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        >
+                                            <circle cx="8" cy="21" r="1" />
+                                            <circle cx="19" cy="21" r="1" />
+                                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+                                        </svg>
+                                        {cartItemCount > 0 && (
+                                            <span className="bg-primary absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold text-white">
+                                                {cartItemCount}
+                                            </span>
+                                        )}
+                                    </Button>
+                                </Link>
                         </div>
                         <SheetContent side="left" className="bg-sidebar flex h-full w-64 flex-col items-stretch justify-between">
                             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>

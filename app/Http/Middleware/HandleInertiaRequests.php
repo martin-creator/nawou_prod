@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use App\Models\AnnualReport;
 use App\Models\BlogOrNews;
 use App\Models\FAQ;
+use App\Models\NotificationBanner;
+use App\Models\Product;
 use App\Models\StoryVideo;
 use App\Models\Team;
 use App\Models\Testimonial;
@@ -52,6 +54,8 @@ class HandleInertiaRequests extends Middleware
         $teams = Team::orderBy('id','asc')->get()->groupBy('type');
         $faqs = FAQ::latest()->get();
         $story_video = StoryVideo::latest()->get()->groupBy('page')->map->first();
+        $products = Product::latest()->get();
+        $notifications = NotificationBanner::active()->get();
 
         return [
             ...parent::share($request),
@@ -66,6 +70,8 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'products' => $products,
+            'notifications' => $notifications,
         ];
     }
 }
