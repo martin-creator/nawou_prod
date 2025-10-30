@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Database\QueryException;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,16 +21,25 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $isMaintenance = DB::table('maintenance')->where('id', 1)->value('enabled') ?? false;
         \Inertia\Inertia::share([
             'cartItemCount' => function () {
                 if (!request()->is('admin/*')) {
-                    $cart = \App\Models\Cart::getCurrentCart();
-                    return $cart ? $cart->items()->sum('quantity') : 0;
+                    try {
+                        $cart = \App\Models\Cart::getCurrentCart();
+                        return $cart ? $cart->items()->sum('quantity') : 0;
+                    } catch (QueryException $e) {
+                        return 0;
+                    }
                 }
                 return 0;
             },
-            'isMaintenance' => $isMaintenance,
+            'isMaintenance' => function () {
+                try {
+                    return DB::table('maintenance')->where('id', 1)->value('enabled') ?? false;
+                } catch (QueryException $e) {
+                    return false;
+                }
+            },
         ]);
     }
 }

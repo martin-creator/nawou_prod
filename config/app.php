@@ -119,6 +119,8 @@ return [
     */
 
     'maintenance' => [
+        // 'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
+        // make it a file driver
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
